@@ -1,0 +1,26 @@
+
+* Istnieje pewna ilość krasnoludków
+* każdy krasnoludek posiada zdolność wydobywania różnych minerałów
+* Królewna z góry wie jaki krasnolud umie co wydobywać
+* Królewna zna lokalizacje wszystkich kopalni w królestwie oraz wie ile może znaleźć się tam krasnoludów
+* Umawiamy się że kopalnia jest tylko danego typu ( np. kopalnia złota, kopalnia miedzi itd. )
+* Kruszec produkuje tylko stałą wartość jeśli krasnolud jest w nim wyspecjalizowany ( czyli krasnolud bez specjalizacji nie daje zysku )
+* Należy przydzielić krasnoludów tak aby był optylmalny zysk z kopalni ( czyli ma być jak najmniej krasnoludów w kopalniach w których się nie specjalizują )
+
+
+burza mozgow boltzmana 
+
+struktura danych ktora uzywalaby algorytmu forda-fulkersona
+
+sam graf przetrzymywany w liscie sasiedztwa 
+
+klasa krasnal -> 
+: id
+: ( ...  )
+: ( abc, dsa , sad ) 1.
+: "binarka" 2.
+
+
+
+lista krasnali
+
