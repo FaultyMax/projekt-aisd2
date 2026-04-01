@@ -1,4 +1,6 @@
 
+ --- PIERWSZY PODPROBLEM ---
+
 * Istnieje pewna ilość krasnoludków
 * każdy krasnoludek posiada zdolność wydobywania różnych minerałów
 * Królewna z góry wie jaki krasnolud umie co wydobywać
@@ -23,4 +25,20 @@ klasa krasnal ->
 
 
 lista krasnali
+
+--- DRUGI PODPROBLEM ---
+
+* owsianka <-> odleglosc od wezla do wezla
+* "odleglosci sa znane"
+* szukamy min odleglosci
+* pierwszy podproblem jest tym ważniejszy
+
+
+---
+
+* otoczka wypukła stworzona na podstawie algorytmu Grahama z współrzędnych kopalni
+
+
+
+~5000
 
