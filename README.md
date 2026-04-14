@@ -1,3 +1,5 @@
+![biliony](biliony.jpg)
+BILIONY MUSZĄ PISAĆ DOKUMENTACJE
 
 # Krasnoludki - Projekt na AiSD2
 

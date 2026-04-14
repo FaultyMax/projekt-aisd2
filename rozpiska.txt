@@ -10,9 +10,34 @@
 * Należy przydzielić krasnoludów tak aby był optylmalny zysk z kopalni ( czyli ma być jak najmniej krasnoludów w kopalniach w których się nie specjalizują )
 
 
-burza mozgow boltzmana 
+--- DRUGI PODPROBLEM ---
 
-struktura danych ktora uzywalaby algorytmu forda-fulkersona
+* owsianka <-> odleglosc od wezla do wezla 1.
+* "odleglosci sa znane" ( "zpisał odległości, pomiędzy każdym z wyrobisk i domkiem" )
+* szukamy min odleglosci
+* pierwszy podproblem jest tym ważniejszy
+
+--- TRZECI PODPROBLEM ---
+
+* otoczka wypukła stworzona na podstawie algorytmu Grahama z współrzędnych kopalni
+* w kopalni musi być co najmniej jeden krasnolud ("wszystkie użytkowane kopalnie")
+
+--- CZWARTY PODPROBLEM ---
+
+* xd nwm
+
+--- PIĄTY PODPROBLEM ---
+
+* optymalna struktura danych to wyszukiwania wyników ("Zatroszcz się, żeby potomni mogli szybko wyszukiwać potrzebne informacje")
+* stawiam że powinna się znaleźć osobna optymalna struktura dla każdego podproblemnu
+* baza danych maybeee?
+
+--- Rzeczy dodatkowe ---
+
+~5000
+
+
+struktura danych ktora uzywalaby algorytmu forda-fulkersona ( lub edmondsa-karpa whatever )
 
 sam graf przetrzymywany w liscie sasiedztwa 
 
@@ -25,20 +50,3 @@ klasa krasnal ->
 
 
 lista krasnali
-
---- DRUGI PODPROBLEM ---
-
-* owsianka <-> odleglosc od wezla do wezla
-* "odleglosci sa znane"
-* szukamy min odleglosci
-* pierwszy podproblem jest tym ważniejszy
-
-
----
-
-* otoczka wypukła stworzona na podstawie algorytmu Grahama z współrzędnych kopalni
-
-
-
-~5000
-

@@ -1,9 +1,14 @@
 from collections import deque
 from collections import defaultdict
 
+#  Większość dokumentacji jest jeszcze okrojona, poźniej dopisze całość ~ Max
+
 
 class DwarvenGraph:
-    ''' SOON '''
+    '''Reprezentuje Graf do podproblemu 1 i 2. 
+
+    Klasa jest wrapperem na dicta. Przechowuje dane w formie listy sąsiedztwa.
+    '''
 
     def __init__(self):
         self.__adjency_list = defaultdict(list)
@@ -21,6 +26,13 @@ class DwarvenGraph:
         self.__adjency_list[key].append([value, capacity])
         self.__adjency_list[value].append([key, 0])
 
+
+class MaxFlow:
+    ''' SOON '''
+
+    def __init__(self, graph: DwarvenGraph):
+        self.graph = graph
+
     def bfs_search(self, source, sink):
         ''' LATER '''
 
@@ -32,7 +44,7 @@ class DwarvenGraph:
 
             u = queue.popleft()
 
-            for v, capacity in self.__adjency_list[u]:
+            for v, capacity in self.graph.dict[u]:
                 if v not in visited and capacity > 0:
                     visited.add(v)
                     ancestor[v] = u
@@ -41,8 +53,36 @@ class DwarvenGraph:
                     queue.append(v)
         return None
 
+    def edmonds_karp(self, source, sink):
+        ''' I know documentation is important but give me a break '''
+
+        max_flow = 0
+
+        while True:
+
+            ancestor = self.bfs_search(source, sink)
+            if ancestor is None:
+                break
+
+            bottleneck = float('inf')
+            v = sink
+            while v != source:
+                index = ancestor[v]
+                _, cap, flow = self.graph.dict[index]  # flow doesn't exist xd
+                #  yeah I'm doing the rest some other time
+        return max_flow
+
 
 class Dwarf:
+    '''Reprezentuje krasnoludka mieszkającego w królestwie.
+
+    Class Attributes:
+        dwarf_counter (int): Liczba wszystkich krasnali.
+
+    Attributes:
+        __minerals (tuple): Krotka z nazwami preferowanych minerałów.
+        __id (int): Unikalny numer niewolnika przyznawany obiektowi.
+    '''
 
     dwarf_counter = 0
 
@@ -53,7 +93,7 @@ class Dwarf:
         Dwarf.dwarf_counter += 1
 
     def __str__(self):
-        preferences = ", ".join(map(repr, self.__minerals))  # this magic line just ensures that Singletons dont end with a comma
+        preferences = ", ".join(map(repr, self.__minerals))  # ta magiczna linia zapewnia, że krotka jednoelementowa nie ma przecinka na końcu
         return f"Dwarf (preferences ({preferences}) with id {self.__id})"
 
     def __repr__(self):
@@ -69,6 +109,17 @@ class Dwarf:
 
 
 class Mine:
+    '''Reprezentuje kopalnie znajdującą się w królestwie.
+
+    Class Attributes:
+        mine_counter (int): Liczba wszystkich wykopalisk.
+
+    Attributes:
+        __mine_type (str): Nazwa surowca wydobywanego w kopalni.
+        __capacity (int): Liczba określająca ile krasnali może pracować w kopalni.
+        __position (tuple[float, float]): Para x, y reprezentująca punkt na płaszczyźnie.
+        __id (int): Unikalny numer przyznawany obiektowi.
+    '''
 
     mine_counter = 0
 
@@ -116,8 +167,6 @@ def build_graph(graph: DwarvenGraph, dwarves, mines):
     for mine in mines:
         graph.add_edge(mine, "T", mine.capacity)
 
-    print(graph.dict)
-
 
 dwarf0 = Dwarf(("złoto",))
 dwarf1 = Dwarf(("złoto", "srebro"))
@@ -131,6 +180,9 @@ my_graph = DwarvenGraph()
 
 build_graph(my_graph, x, y)
 
+Problem1 = MaxFlow(my_graph)
+
+help(str)
 
 '''
 
