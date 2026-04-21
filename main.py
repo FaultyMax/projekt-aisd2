@@ -1,5 +1,7 @@
 from collections import deque
 from collections import defaultdict
+from math import atan2
+import functools
 
 #  Większość dokumentacji jest jeszcze okrojona, poźniej dopisze całość ~ Max
 
@@ -105,8 +107,7 @@ class Dwarf:
 
     @property
     def preferences(self) -> tuple:
-        return self.__minerals
-
+        return self.__minerals     
 
 class Mine:
     '''Reprezentuje kopalnie znajdującą się w królestwie.
@@ -117,7 +118,7 @@ class Mine:
     Attributes:
         __mine_type (str): Nazwa surowca wydobywanego w kopalni.
         __capacity (int): Liczba określająca ile krasnali może pracować w kopalni.
-        __position (tuple[float, float]): Para x, y reprezentująca punkt na płaszczyźnie.
+        position (tuple[float, float]): Para x, y reprezentująca punkt na płaszczyźnie.
         __id (int): Unikalny numer przyznawany obiektowi.
     '''
 
@@ -127,7 +128,7 @@ class Mine:
 
         self.__mine_type = mine_type
         self.__capacity = capacity
-        self.__position = position
+        self.position = position #temporarily public (?)
         self.__id = Mine.mine_counter
         Mine.mine_counter += 1
 
@@ -148,6 +149,70 @@ class Mine:
     @property
     def capacity(self) -> int:
         return self.__capacity
+
+
+class ConvexHull:
+    '''Oblicza otoczkę wypukłą zbioru kopalni algorytmem Grahama.
+        Attribiutes:
+        __mines(list[mine])- przechowuje kopalnie
+        __hull (list[mine])- przechowuje punkty w kolejnosci otoczki
+    '''
+
+    def __init__(self, mines: list[Mine]):
+        self.__mines = mines
+        self.__hull = self.__compute_hull()
+
+    @property
+    def hull(self) -> list[Mine]:
+        '''Zwraca listę kopalni tworzących otoczkę w kolejności Counter-Clockwise.'''
+        return self.__hull
+
+    def __compute_hull(self) -> list[Mine]:
+        n = len(self.__mines)
+        if n < 3:
+            return self.__mines
+
+        # Code from Hell
+        pivot_mine = min(self.__mines, key=lambda m: (m.position[1], m.position[0])) #position[0]= x, position[1]= y
+        
+        def get_angle(mine):
+            # Obliczamy kąt względem pivota
+            return atan2(mine.position[1] - pivot_mine.position[1], 
+                         mine.position[0] - pivot_mine.position[0])
+
+        def get_dist_sq(mine):
+            # Kwadrat odległości dla optymalizacji (brak sqrt)
+            return (mine.position[0] - pivot_mine.position[0])**2 + \
+                   (mine.position[1] - pivot_mine.position[1])**2
+
+        #Sortowanie reszty punktów według kąta, a potem odległości
+        sorted_mines = sorted(
+            [m for m in self.__mines if m != pivot_mine],
+            key=lambda m: (get_angle(m), get_dist_sq(m))
+        )
+
+        # Graham
+        stack = [pivot_mine, sorted_mines[0]]
+
+        for i in range(1, len(sorted_mines)):
+            while len(stack) > 1:
+                # Sprawdza orientację trzech punktów (p1, p2, p3)
+                p1 = stack[-2].position
+                p2 = stack[-1].position
+                p3 = sorted_mines[i].position
+                
+                # (x2-x1)(y3-y1) - (y2-y1)(x3-x1)
+                val = (p2[0] - p1[0]) * (p3[1] - p1[1]) - \
+                      (p2[1] - p1[1]) * (p3[0] - p1[0])
+
+                if val <= 0:  # 0 to punkty współliniowe, <0 to skręt w prawo
+                    stack.pop()
+                else:
+                    break
+            stack.append(sorted_mines[i])
+
+        return stack
+
 
 
 def build_graph(graph: DwarvenGraph, dwarves, mines):
@@ -183,6 +248,24 @@ build_graph(my_graph, x, y)
 Problem1 = MaxFlow(my_graph)
 
 help(str)
+
+
+#for checking Convex_Hull
+'''
+mines_list = [
+    Mine("złoto", 5, (0, 0)),
+    Mine("srebro", 3, (4, 4)),
+    Mine("miedź", 2, (1, 2)),
+    Mine("żelazo", 10, (3, 1)),
+    Mine("węgiel", 1, (0, 5))
+]
+
+hull_finder = ConvexHull(mines_list)
+print("Kopalnie na krawędzi królestwa:")
+for m in hull_finder.hull:
+    print(f"- {m.mine_type} w lokalizacji {m.position}")
+
+'''
 
 '''
 
