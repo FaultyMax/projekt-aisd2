@@ -19,7 +19,18 @@ class DwarvenGraph:
         self.__adjency_list[key]
 
     def add_edge(self, key, value, capacity=1):
-        if key not in self.__adjency_list:
-            self.add_node(key)
-        self.__adjency_list[key].append([value, capacity])
-        self.__adjency_list[value].append([key, 0])
+
+        # Pomysł jest taki: każda krawędź to [cel, przepustowość, referencja_na_wsteczną]
+
+        forward = [value, capacity, None]
+        backward = [key, 0, None]
+        forward[2] = backward
+        backward[2] = forward
+
+        self.__adjency_list[key].append(forward)
+        self.__adjency_list[value].append(backward)
+
+    def list_items(self):
+
+        for node, neighbours in self.__adjency_list.items():
+            print(node, "->", neighbours)

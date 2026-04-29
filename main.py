@@ -1,46 +1,33 @@
 
 from src.domain.dwarf import Dwarf
 from src.domain.mine import Mine
-from src.algorithms.graph_structure import DwarvenGraph
+from src.application.build_graph import build_graph
 from src.algorithms.max_flow import MaxFlow
 from src.algorithms.convex_hull import ConvexHull
 
 #  Większość dokumentacji jest jeszcze okrojona, poźniej dopisze całość ~ Max
 
 
-def build_graph(graph: DwarvenGraph, dwarves, mines):
-    ''' '''
-
-    graph.add_node("S")  # source
-    graph.add_node("T")  # sink
-
-    for dwarf in dwarves:
-        graph.add_edge("S", dwarf)
-
-    for dwarf in dwarves:
-        for mine in mines:
-            if mine.mine_type in dwarf.preferences:
-                graph.add_edge(dwarf, mine)
-
-    for mine in mines:
-        graph.add_edge(mine, "T", mine.capacity)
-
-
-dwarf0 = Dwarf(("złoto",))
+dwarf0 = Dwarf(("miedź",))
 dwarf1 = Dwarf(("złoto", "srebro"))
 dwarf2 = Dwarf(("miedź", "srebro"))
+dwarf3 = Dwarf(("miedź", "topaz"))
 mine0 = Mine("miedź", 4, (0, 0))
 
-x = [dwarf0, dwarf1, dwarf2]
+x = [dwarf0, dwarf1, dwarf2, dwarf3]
 y = [mine0]
 
-my_graph = DwarvenGraph()
-
-build_graph(my_graph, x, y)
+my_graph = build_graph(x, y)
 
 Problem1 = MaxFlow(my_graph)
 
-print()
+zysk = Problem1.edmonds_karp("S", "T")
+
+przypisani, nieprzypisani, wolne_miejsca = Problem1.get_assignments("S", "T")
+
+print(przypisani)
+print(nieprzypisani)
+print(wolne_miejsca)
 
 '''
 

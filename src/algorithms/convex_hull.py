@@ -2,6 +2,8 @@
 from math import atan2
 import functools
 
+from src.domain.mine import Mine
+
 # Daje te dwa moduły tu bo chyba chciałeś je użyć
 
 
