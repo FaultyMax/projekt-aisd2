@@ -12,7 +12,7 @@ class Dwarf:
 
     dwarf_counter = 0
 
-    def __init__(self, minerals: tuple):
+    def __init__(self, minerals: tuple = ()):
 
         self.__minerals = minerals
         self.__id = Dwarf.dwarf_counter

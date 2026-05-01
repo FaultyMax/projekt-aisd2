@@ -1,0 +1,10 @@
+krasnal, złoto, srebro, miedź
+krasnal, miedź
+krasnal, srebro, miedź, kobalt
+krasnal, złoto, kobalt
+krasnal, srebro
+krasnal, srebro
+krasnal, srebro
+krasnal, złoto, miedź
+kopalnia, miedź, 3, 6, 7
+kopalnia, srebro, 5, 0.6, 0.7
