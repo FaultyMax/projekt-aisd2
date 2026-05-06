@@ -1,10 +1,151 @@
-krasnal, złoto, srebro, miedź
+krasnal, tytan, żelazo, cynk
+krasnal, cynk, magnez, tytan, mithril, żelazo, miedź
+krasnal, miedź, tytan, mithril, magnez, żelazo
+krasnal, żelazo, miedź, magnez, mithril, cynk, tytan
+krasnal, magnez, cynk, tytan
+krasnal, magnez, miedź, mithril
+krasnal, cynk, miedź, magnez, żelazo
+krasnal, magnez, miedź
+krasnal, mithril, tytan, miedź, cynk
+krasnal, miedź, tytan
+krasnal, cynk, żelazo
+krasnal, miedź, tytan, mithril, cynk, magnez, żelazo
+krasnal, miedź, magnez, żelazo, tytan
+krasnal, tytan, cynk, miedź, żelazo
+krasnal, tytan, cynk, magnez, żelazo, miedź
+krasnal, magnez, miedź, cynk
+krasnal, miedź, tytan, cynk, mithril, żelazo
+krasnal, mithril, tytan, magnez, cynk, miedź, żelazo
+krasnal, magnez
+krasnal, cynk
+krasnal, cynk
 krasnal, miedź
-krasnal, srebro, miedź, kobalt
-krasnal, złoto, kobalt
-krasnal, srebro
-krasnal, srebro
-krasnal, srebro
-krasnal, złoto, miedź
-kopalnia, miedź, 3, 6, 7
-kopalnia, srebro, 5, 0.6, 0.7
+krasnal, miedź, cynk, tytan, żelazo, magnez
+krasnal, mithril, miedź, żelazo, tytan
+krasnal, magnez, mithril, cynk, żelazo
+krasnal, cynk, mithril
+krasnal, mithril, magnez, cynk, żelazo, miedź
+krasnal, żelazo, magnez
+krasnal, cynk, mithril, miedź, żelazo, magnez, tytan
+krasnal, magnez
+krasnal, żelazo, magnez, mithril, tytan, cynk, miedź
+krasnal, magnez, cynk, mithril, miedź, żelazo, tytan
+krasnal, tytan, żelazo
+krasnal, magnez, tytan, żelazo, mithril, cynk, miedź
+krasnal, cynk, miedź, tytan
+krasnal, magnez, tytan, żelazo
+krasnal, tytan, magnez, cynk, żelazo, mithril, miedź
+krasnal, żelazo, cynk, mithril
+krasnal, miedź, cynk, magnez, mithril, tytan
+krasnal, żelazo, miedź
+krasnal, mithril
+krasnal, tytan, żelazo, miedź, mithril, cynk, magnez
+krasnal, mithril, magnez, cynk, żelazo, miedź
+krasnal, cynk, mithril, miedź, magnez, tytan
+krasnal, magnez
+krasnal, tytan, miedź, żelazo, cynk
+krasnal, magnez
+krasnal, miedź, żelazo, magnez, mithril
+krasnal, żelazo, mithril, tytan, cynk, miedź, magnez
+krasnal, cynk, mithril, magnez, żelazo, tytan
+krasnal, tytan, magnez, cynk
+krasnal, magnez, miedź, mithril
+krasnal, miedź, tytan, mithril, magnez
+krasnal, mithril, magnez, cynk, żelazo, miedź, tytan
+krasnal, tytan, mithril, miedź
+krasnal, żelazo, mithril, magnez
+krasnal, tytan, żelazo, magnez, mithril, miedź
+krasnal, mithril, magnez, cynk, żelazo
+krasnal, magnez, miedź, cynk, tytan
+krasnal, cynk, mithril, tytan
+krasnal, miedź, cynk, magnez, żelazo, mithril, tytan
+krasnal, tytan, cynk, magnez, żelazo, mithril
+krasnal, miedź, żelazo, tytan, magnez, mithril, cynk
+krasnal, magnez, żelazo
+krasnal, cynk, magnez, miedź, mithril, żelazo
+krasnal, żelazo, tytan, cynk, miedź, mithril
+krasnal, żelazo, mithril, miedź, magnez, cynk
+krasnal, tytan, magnez, żelazo, cynk
+krasnal, mithril
+krasnal, tytan, mithril, cynk, żelazo, miedź
+krasnal, magnez, tytan, cynk, mithril, żelazo
+krasnal, tytan, cynk, miedź
+krasnal, tytan
+krasnal, magnez, cynk, mithril
+krasnal, żelazo
+krasnal, mithril, żelazo, tytan, magnez, miedź
+krasnal, tytan, żelazo, miedź, magnez, mithril, cynk
+krasnal, mithril, cynk, żelazo
+krasnal, żelazo, mithril, cynk, magnez
+krasnal, magnez, miedź, cynk, tytan
+krasnal, żelazo, miedź, mithril, cynk, magnez
+krasnal, mithril
+krasnal, magnez, cynk
+krasnal, tytan, miedź, mithril, żelazo, cynk, magnez
+krasnal, magnez, tytan, miedź, mithril
+krasnal, miedź, mithril, tytan
+krasnal, żelazo
+krasnal, cynk, magnez, tytan, mithril, miedź
+krasnal, miedź, magnez, tytan, mithril, cynk, żelazo
+krasnal, tytan, miedź, cynk, mithril
+krasnal, magnez, tytan
+krasnal, żelazo, cynk, miedź
+krasnal, mithril
+krasnal, tytan, żelazo, miedź, magnez
+krasnal, żelazo
+krasnal, żelazo
+krasnal, żelazo, cynk, mithril, magnez
+krasnal, tytan, miedź, żelazo, mithril, cynk, magnez
+krasnal, miedź, cynk, tytan, żelazo
+krasnal, żelazo, miedź, magnez, cynk, mithril, tytan
+kopalnia, tytan, 6, 29.26, -100.93
+kopalnia, cynk, 4, 46.73, 149.44
+kopalnia, żelazo, 5, 189.83, 21.45
+kopalnia, miedź, 3, 102.62, -229.35
+kopalnia, mithril, 20, 175.84, 218.35
+kopalnia, tytan, 6, -167.47, -119.17
+kopalnia, mithril, 2, 245.26, 128.52
+kopalnia, tytan, 12, 178.47, -101.29
+kopalnia, cynk, 18, -121.19, 69.36
+kopalnia, tytan, 35, 120.75, -212.17
+kopalnia, cynk, 10, 103.77, -5.86
+kopalnia, magnez, 6, -200.96, 161.09
+kopalnia, żelazo, 17, 157.62, 42.45
+kopalnia, tytan, 3, -214.23, 87.11
+kopalnia, żelazo, 8, 107.86, -175.95
+kopalnia, miedź, 16, -191.86, 204.66
+kopalnia, miedź, 5, 129.11, -153.79
+kopalnia, magnez, 1, -246.08, 67.9
+kopalnia, żelazo, 7, -175.31, 30.29
+kopalnia, mithril, 6, -61.54, 233.34
+kopalnia, tytan, 1, 230.44, 117.36
+kopalnia, mithril, 21, -28.9, -210.84
+kopalnia, żelazo, 2, 14.56, -178.07
+kopalnia, żelazo, 1, -35.19, 185.29
+kopalnia, cynk, 14, -80.89, 136.38
+kopalnia, mithril, 7, 15.25, 213.99
+kopalnia, magnez, 6, 208.07, -235.89
+kopalnia, magnez, 4, -170.15, -148.65
+kopalnia, miedź, 7, -247.88, -79.52
+kopalnia, miedź, 20, 219.17, -102.22
+kopalnia, tytan, 3, 76.58, 206.01
+kopalnia, tytan, 6, -224.11, -85.64
+kopalnia, cynk, 20, 54.35, -62.79
+kopalnia, magnez, 22, 24.05, 192.07
+kopalnia, żelazo, 12, 165.65, 106.41
+kopalnia, miedź, 11, 66.74, -117.8
+kopalnia, mithril, 33, 159.02, -66.42
+kopalnia, cynk, 2, 79.86, -34.38
+kopalnia, tytan, 3, 220.31, 0.02
+kopalnia, mithril, 3, -178.94, 92.67
+kopalnia, cynk, 7, -132.45, -116.22
+kopalnia, mithril, 12, -211.11, -14.58
+kopalnia, tytan, 39, -229.94, 59.59
+kopalnia, cynk, 11, -238.26, -177.8
+kopalnia, tytan, 2, 154.21, 20.17
+kopalnia, cynk, 3, 102.45, -98.86
+kopalnia, magnez, 14, -185.63, -40.84
+kopalnia, mithril, 10, -218.7, 18.12
+kopalnia, żelazo, 1, 128.04, -100.28
+kopalnia, magnez, 13, -39.17, -144.4
+

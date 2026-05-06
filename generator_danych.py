@@ -1,5 +1,7 @@
 import random
 
+# Zdecydowanie przyda się tu dobra dokumentacja
+
 MINERALS = [
     "złoto",
     "srebro",
@@ -29,20 +31,43 @@ def parse_int_input(prompt: str, min_value=1):
             print("Wymogiem jest podanie liczby całkowitej.")
 
 
-def generate_dwarves():
+def random_distribution(n, m):
+    punkty = sorted(random.sample(range(1, m), n - 1))
+    punkty = [0] + punkty + [m]
+    return [punkty[i+1] - punkty[i] for i in range(n)]
+
+
+def random_point(x_min, x_max, y_min, y_max):
+
+    x = random.uniform(x_min, x_max)
+    y = random.uniform(y_min, y_max)
+    return (round(x, 2), round(y, 2))
+
+
+def generate_only_dwarves(dwarf_count=None, pool_size=None, min_pref=None, max_pref=None, filename=None, fixed_pool=None):
 
     print("\n⚙️ GENEROWANIE KRASNOLUDÓW ⚙️\n")
 
-    dwarf_count = parse_int_input("Ile krasnoludów wygenerować ")
+    if dwarf_count is None:
+        dwarf_count = parse_int_input("Ile krasnoludów wygenerować ")
 
-    pool_size = parse_int_input(f"Ile minerałów ma być w puli? (ilość w bazie: {len(MINERALS)}) :")
+    if pool_size is None:
+        pool_size = parse_int_input(f"Ile minerałów ma być w puli? (ilość w bazie: {len(MINERALS)}) :")
 
-    #  TODO :: dodać protokół gdzie pool_size > len(MINERALS) 
+    if pool_size > len(MINERALS):
+        print("liczba przekroczyła liczbę elementów w bazie, wpisane będą minerały generyczne...")
+        new_list = ["minerał" + str(i) for i in range(1, pool_size+1)]
+        mineral_pool = random.sample(new_list, pool_size)
+    else:
+        mineral_pool = random.sample(MINERALS, pool_size)
 
-    mineral_pool = random.sample(MINERALS, pool_size)
+    if fixed_pool:
+        mineral_pool = fixed_pool
 
-    min_pref = parse_int_input("Minimalna liczba minerałów w preferencjach krasnala: ")
-    max_pref = parse_int_input("Maksymalna liczba minerałów w preferencjach krasnala: ")
+    if min_pref is None:
+        min_pref = parse_int_input("Minimalna liczba minerałów w preferencjach krasnala: ")
+    if max_pref is None:
+        max_pref = parse_int_input("Maksymalna liczba minerałów w preferencjach krasnala: ")
 
     if max_pref > pool_size:
         max_pref = pool_size
@@ -50,7 +75,8 @@ def generate_dwarves():
     if min_pref > max_pref:
         min_pref = max_pref
 
-    filename = input("Nazwij plik ")
+    if filename is None:
+        filename = input("Nazwij plik ")
 
     if not filename.endswith(".txt"):
         filename += ".txt"
@@ -65,8 +91,54 @@ def generate_dwarves():
             file.write(line + "\n")
 
 
+def generate_only_mines():
+
+    print("\n⛏️ GENEROWANIE KOPALNI ⛏️\n")
+
+    mine_count = parse_int_input("Ile kopalni wygenerować ")
+
+    mine_capacity = parse_int_input("Maksymalna pojemność wszystkich kopalni ")
+
+    # TODO: Dodam zaawansowaną funkcje generującą przedziały, póki co jest to
+
+    capacity_range = random_distribution(mine_count, mine_capacity)
+
+    pool_size = parse_int_input(f"Ile minerałów ma być w puli? (ilość w bazie: {len(MINERALS)}) :")
+
+    if pool_size > len(MINERALS):
+        print("liczba przekroczyła liczbę elementów w bazie, wpisane będą minerały generyczne...")
+        new_list = ["minerał" + str(i) for i in range(1, pool_size+1)]
+        mineral_pool = random.sample(new_list, pool_size)
+    else:
+        mineral_pool = random.sample(MINERALS, pool_size)
+
+    x_min = float(input("Minimalny punkt x "))
+    x_max = float(input("Maksymalny punkt x "))
+    y_min = float(input("Minimalny punkt y "))
+    y_max = float(input("Maksymalny punkt y "))
+
+    filename = input("Nazwij plik ")
+
+    if not filename.endswith(".txt"):
+        filename += ".txt"
+        filename = "tests/" + filename
+
+    with open(filename, "w", encoding="utf-8") as file:
+        for i in range(mine_count):
+            
+            type = random.choice(mineral_pool)
+            cap = capacity_range[i]
+            mine_position = random_point(x_min, x_max, y_min, y_max)
+            x, y = mine_position
+
+            line = f"kopalnia, {type}, {cap}, {x}, {y}"
+            file.write(line + "\n")
+
+
 def main():
-    generate_dwarves()
+    #  generate_only_dwarves(100, 6, 1, 6, "krasnale", fixed_pool=["cynk", "magnez", "tytan", "mithril", "miedź", "żelazo"])
+    #  generate_only_mines()
+    pass
 
 
 if __name__ == "__main__":
