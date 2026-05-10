@@ -5,6 +5,7 @@ from src.application.build_graph import build_graph
 from src.algorithms.max_flow import MaxFlow
 from src.algorithms.convex_hull import ConvexHull
 
+
 #  Większość dokumentacji jest jeszcze okrojona, poźniej dopisze całość ~ Max
 
 
@@ -24,6 +25,27 @@ Problem1 = MaxFlow(my_graph)
 zysk = Problem1.edmonds_karp("S", "T")
 
 przypisani, nieprzypisani, wolne_miejsca = Problem1.get_assignments("S", "T")
+
+# for checking Convex_Hull
+
+mines_list = [
+    Mine("złoto", 5, (0, 0)),
+    Mine("srebro", 3, (1, 0)),
+    Mine("miedź", 2, (2, 0)),
+    Mine("żelazo", 10, (2, 1)),
+    Mine("węgiel", 1, (4, 2)),
+    Mine("węgiel", 1, (3, 4)),
+    Mine("węgiel", 1, (1, 3)),
+    Mine("węgiel", 1, (5, 1)),
+    Mine("węgiel", 1, (3, 0)),
+    Mine("węgiel", 1, (2, 2))
+]
+
+hull_finder = ConvexHull(mines_list)
+print("Kopalnie na krawędzi królestwa:")
+for m in hull_finder.hull:
+    print(f"- {m.mine_type} w lokalizacji {m.position}")
+
 
 #  print(przypisani)
 #  print(nieprzypisani)
@@ -58,5 +80,5 @@ with open("tests/input0.txt", "rt") as file:
 
             list_with_mines.append(new_mine)
 
-print(list_with_dwarves)
-print(list_with_mines)
+#  print(list_with_dwarves)
+#  print(list_with_mines)

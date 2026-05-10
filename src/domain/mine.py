@@ -39,3 +39,7 @@ class Mine:
     @property
     def capacity(self) -> int:
         return self.__capacity
+
+    @property
+    def position(self) -> tuple[float, float]:
+        return self.__position
