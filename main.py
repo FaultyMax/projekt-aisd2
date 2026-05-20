@@ -4,6 +4,7 @@ from src.domain.mine import Mine
 from src.application.build_graph import build_graph
 from src.algorithms.max_flow import MaxFlow
 from src.algorithms.convex_hull import ConvexHull
+from src.algorithms.huffman import compress_file, decompress_file
 
 
 #  Większość dokumentacji jest jeszcze okrojona, poźniej dopisze całość ~ Max
