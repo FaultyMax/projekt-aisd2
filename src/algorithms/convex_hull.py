@@ -12,12 +12,22 @@ class ConvexHull:
 
     def __init__(self, mines: list[Mine]):
         self.__mines = mines
+        self.__history = [] # Będzie przechowywać stan stosu w każdym kroku
         self.__hull = self.__compute_hull()
 
     @property
     def hull(self) -> list[Mine]:
         '''Zwraca listę kopalni tworzących otoczkę w kolejności Counter-Clockwise.'''
         return self.__hull
+
+    @property
+    def mines(self) -> list[Mine]:
+        '''Zwraca liste kopalni'''
+        return self.__mines
+
+    @property
+    def history(self):
+        return self.__history
 
     def __compute_hull(self) -> list[Mine]:
         n = len(self.__mines)
@@ -48,6 +58,7 @@ class ConvexHull:
 
         # Graham
         stack = [pivot_mine, sorted_mines[0]]
+        self.__history.append(list(stack)) #stan początkowy
 
         for i in range(1, len(sorted_mines)):
             while len(stack) > 1:
@@ -65,5 +76,9 @@ class ConvexHull:
                 else:
                     break
             stack.append(sorted_mines[i])
+            self.__history.append(list(stack)) # Zapisujemy każdy krok
+
+        #krok domykający (do wiz)
+        self.__history.append(list(stack) + [pivot_mine])
 
         return stack
