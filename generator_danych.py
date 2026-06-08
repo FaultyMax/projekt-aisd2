@@ -1,7 +1,5 @@
 import random
 
-# Zdecydowanie przyda się tu dobra dokumentacja
-
 MINERALS = [
     "złoto",
     "srebro",

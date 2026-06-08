@@ -5,28 +5,13 @@ from src.application.build_graph import build_graph
 from src.algorithms.max_flow import MaxFlow
 from src.algorithms.convex_hull import ConvexHull
 from src.algorithms.huffman import compress_file, decompress_file
+from src.algorithms.min_cost_flow import MinCostFlow, generate_dist_matrix
 from src.application.viz_hull import visualize_convex_hull
 
+from src.application.parser import parse_data
 
 #  Większość dokumentacji jest jeszcze okrojona, poźniej dopisze całość ~ Max
-
-
-dwarf0 = Dwarf(("miedź",))
-dwarf1 = Dwarf(("złoto", "srebro"))
-dwarf2 = Dwarf(("miedź", "srebro"))
-dwarf3 = Dwarf(("miedź", "topaz"))
-mine0 = Mine("miedź", 4, (0, 0))
-
-list_x = [dwarf0, dwarf1, dwarf2, dwarf3]
-list_y = [mine0]
-
-my_graph = build_graph(list_x, list_y)
-
-Problem1 = MaxFlow(my_graph)
-
-zysk = Problem1.edmonds_karp("S", "T")
-
-przypisani, nieprzypisani, wolne_miejsca = Problem1.get_assignments("S", "T")
+#  To cały czas aktualne btw
 
 # for checking Convex_Hull
 
@@ -48,15 +33,10 @@ print("Kopalnie na krawędzi królestwa:")
 for m in hull_finder.hull:
     print(f"- {m.mine_type} w lokalizacji {m.position}")
 
-visualize_convex_hull(hull_finder)
+#  visualize_convex_hull(hull_finder)
 
 
-#  print(przypisani)
-#  print(nieprzypisani)
-#  print(wolne_miejsca)
-
-
-with open("tests/input0.txt", "rt") as file:
+with open("tests/.ignored/test.txt", "rt") as file:
     
     list_with_dwarves: list = []
     list_with_mines: list = []
@@ -84,5 +64,31 @@ with open("tests/input0.txt", "rt") as file:
 
             list_with_mines.append(new_mine)
 
-#  print(list_with_dwarves)
-#  print(list_with_mines)
+print(list_with_dwarves)
+print(list_with_mines)
+
+my_graph = build_graph(list_with_dwarves, list_with_mines)
+
+problem1 = MaxFlow(my_graph)
+
+zysk = problem1.edmonds_karp("S", "T")
+
+przypisani, nieprzypisani, wolne_miejsca = problem1.get_assignments("S", "T")
+
+dist = generate_dist_matrix(list_with_dwarves, list_with_mines)
+
+print(f"maksymalny zysk: {zysk}")
+
+for i, v in dist.items():
+    print(f"Dystans {i}: {v}")
+
+problem2 = MinCostFlow(list_with_dwarves, list_with_mines, przypisani, nieprzypisani, wolne_miejsca, dist)
+
+full_assignment, total_cost = problem2.solve(zysk)
+
+print(f"Całkowity dystans: {total_cost}")
+for dwarf, mine in full_assignment.items():
+    print(f"  {dwarf} → {mine}")
+
+
+parse_data("/home/favltr0n/MMJ5/tests/.ignored/test.txt")
