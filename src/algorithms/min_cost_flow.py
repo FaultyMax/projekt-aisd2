@@ -1,19 +1,19 @@
 # min_cost_flow.py
 from collections import defaultdict, deque
-from math import inf
+from math import inf, dist
 import random
 
 
-def generate_dist_matrix(dwarves, mines, low=1, high=100) -> dict:
-    '''Generuje losową macierz odległości krasnolud → kopalnia.
+def generate_dist_matrix(dwarves: list[Dwarf], mines: list[Mine]) -> dict:
+    '''Generuje macierz odległości krasnolud → kopalnia na podstawie pozycji.
     
-    Losujemy raz i zapamiętujemy — ta sama para zawsze ma tę samą odległość.
+    Oblicza odległość euklidesową między punktami (x, y).
 
     Returns:
         { (dwarf, mine): float }
     '''
     return {
-        (d, m): random.randint(low, high)
+        (d, m): math.dist(d.position, m.position)
         for d in dwarves
         for m in mines
     }
