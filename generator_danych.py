@@ -123,10 +123,6 @@ def generate_basic_data(
     mine_list = [Mine(random.choice(minerals), capacity_range[x], random_point(range_x[0], range_x[1], range_y[0], range_y[1])) for x in range(mine_count)]
     voice_list = [random.randint(voices_range[0], voices_range[1]) for x in range(voice_count)]
 
-    print(dwarf_list)
-    print(mine_list)
-    print(voice_list)
-
     # save it if you want
 
     if save_to_file:
