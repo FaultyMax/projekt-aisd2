@@ -36,36 +36,7 @@ for m in hull_finder.hull:
 #  visualize_convex_hull(hull_finder)
 
 
-with open("tests/.ignored/test.txt", "rt") as file:
-    
-    list_with_dwarves: list = []
-    list_with_mines: list = []
-
-    for line in file:
-        
-        data_type, *words = line.strip().split(", ")
-        
-        if data_type == "krasnal":
-
-            new_dwarf = Dwarf(tuple(words))
-            list_with_dwarves.append(new_dwarf)
-
-        elif data_type == "kopalnia":
-
-            if len(words) != 4:
-                print("incorrect data issue")
-                continue
-
-            mine_type = words[0]
-            mine_capacity = int(words[1])
-            mine_position = (float(words[2]), float(words[3]))
-
-            new_mine = Mine(mine_type, mine_capacity, mine_position)
-
-            list_with_mines.append(new_mine)
-
-print(list_with_dwarves)
-print(list_with_mines)
+list_with_dwarves, list_with_mines, voices = parse_data("/home/favltr0n/MMJ5/tests/.ignored/test.txt")
 
 my_graph = build_graph(list_with_dwarves, list_with_mines)
 
@@ -89,6 +60,3 @@ full_assignment, total_cost = problem2.solve(zysk)
 print(f"Całkowity dystans: {total_cost}")
 for dwarf, mine in full_assignment.items():
     print(f"  {dwarf} → {mine}")
-
-
-parse_data("/home/favltr0n/MMJ5/tests/.ignored/test.txt")

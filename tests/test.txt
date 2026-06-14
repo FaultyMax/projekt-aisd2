@@ -1,61 +1,16 @@
-krasnal żelazo srebro miedź ołów
-krasnal żelazo
-krasnal ołów srebro żelazo miedź
-krasnal srebro
-krasnal ołów rtęć złoto
-krasnal złoto
-krasnal rtęć
-krasnal złoto miedź rtęć
-krasnal złoto ołów
-krasnal srebro rtęć żelazo
-krasnal żelazo złoto
-krasnal ołów
-krasnal miedź srebro rtęć żelazo
-krasnal ołów srebro
-krasnal złoto srebro
-krasnal ołów miedź
-krasnal żelazo rtęć
-krasnal rtęć złoto
-krasnal rtęć złoto
-krasnal złoto
-krasnal rtęć ołów żelazo miedź
-krasnal srebro rtęć żelazo
-krasnal miedź srebro
-krasnal rtęć srebro miedź ołów
-krasnal żelazo miedź
-krasnal złoto
-krasnal rtęć złoto miedź srebro
-krasnal żelazo złoto
-krasnal rtęć
-krasnal miedź złoto ołów
-krasnal rtęć ołów
-krasnal rtęć ołów żelazo
-krasnal miedź
-krasnal miedź złoto rtęć żelazo
-krasnal złoto ołów
-krasnal srebro
-krasnal złoto srebro ołów rtęć
-krasnal miedź
-krasnal żelazo złoto srebro
-krasnal miedź
-krasnal żelazo ołów rtęć złoto
-krasnal rtęć
-krasnal ołów złoto miedź
-krasnal rtęć
-krasnal złoto ołów srebro
-krasnal złoto żelazo miedź
-krasnal srebro
-krasnal ołów
-krasnal miedź żelazo srebro ołów
-krasnal ołów rtęć złoto
-kopalnia srebro 3 3.32 -4.35
-kopalnia złoto 8 7.64 -7.81
-kopalnia ołów 8 -8.9 -4.28
-kopalnia srebro 5 0.6 3.1
-kopalnia miedź 5 7.16 -6.9
-kopalnia złoto 7 6.87 0.42
-kopalnia żelazo 7 -6.02 3.29
-kopalnia miedź 10 4.57 -0.15
-kopalnia rtęć 2 2.72 -6.57
-kopalnia złoto 5 -8.05 5.28
-glos 5 10 9 9 4 3 10 4 10 5 8 2 9 4 3 8 8 8 3 8 6 3 6 3 7 7 7 5 6 2 7 4 1 10 6 9 7 5 1 4 2 8 2 1 5 6 9 5 2 10 1 8 5 9 6 1 10 9 6 2 9 4 10 4 4 6 7 10 10 9 5 3 1 8 6 7 3 6 8 3 5 4 8 2 2 8 3 3 8 6 1 1 8 10 6 3 8 3 2 6
+krasnal 0.37 -2.37 miedź ołów rtęć złoto
+krasnal -3.18 -1.18 srebro ołów żelazo
+krasnal 1.76 5.81 złoto miedź srebro ołów
+krasnal -6.04 0.84 rtęć złoto miedź
+krasnal -7.84 -5.23 miedź rtęć srebro złoto
+krasnal 2.35 9.95 ołów srebro miedź
+krasnal -1.68 -6.8 rtęć ołów złoto
+krasnal 9.5 -7.91 ołów rtęć złoto
+krasnal -1.06 9.04 miedź rtęć złoto ołów
+krasnal 3.29 8.7 żelazo miedź srebro
+kopalnia srebro 4 -9.48 6.3
+kopalnia ołów 1 8.97 5.02
+kopalnia złoto 4 5.32 -9.88
+kopalnia miedź 4 7.65 -0.32
+kopalnia złoto 2 6.64 -5.15
+glos 3 7 2 8 12 12 15 12 12 9 11 9 16 2 11 8 8 10 8 4 5 19 2 16 8 15 8 3 12 13 13 19 8 3 4 9 5 5 2 19

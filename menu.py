@@ -2,8 +2,9 @@ import os
 from nicegui import ui, app
 
 # 1. Definicja domyślnych danych (fallback), gdy w katalogu nie ma plików
-DEFAULT_DATA = """krasnal, złoto
-kopalnia, złoto, 1, 0, 0"""
+DEFAULT_DATA = """krasnal złoto 1 1
+kopalnia złoto 1 0 0
+glos 1 2 3"""
 
 # Ścieżka do katalogu z testami[SUKCES] Wczytano plik: input0.txt
 TESTS_DIR = './tests'

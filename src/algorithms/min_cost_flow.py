@@ -1,19 +1,20 @@
 # min_cost_flow.py
 from collections import defaultdict, deque
-from math import inf
-import random
+from math import inf, dist
+from src.domain.dwarf import Dwarf
+from src.domain.mine import Mine
 
 
-def generate_dist_matrix(dwarves, mines, low=1, high=100) -> dict:
-    '''Generuje losową macierz odległości krasnolud → kopalnia.
+def generate_dist_matrix(dwarves: list[Dwarf], mines: list[Mine]) -> dict:
+    '''Generuje macierz odległości krasnolud → kopalnia na podstawie pozycji.
     
-    Losujemy raz i zapamiętujemy — ta sama para zawsze ma tę samą odległość.
+    Oblicza odległość euklidesową między punktami (x, y).
 
     Returns:
         { (dwarf, mine): float }
     '''
     return {
-        (d, m): random.randint(low, high)
+        (d, m): round(dist(d.position, m.position), 2)
         for d in dwarves
         for m in mines
     }
@@ -125,7 +126,7 @@ class MinCostFlow:
             for edge in self.__adj[u]:
                 v, cap, cost, _ = edge
                 if cap > 0 and dist_to[u] + cost < dist_to[v]:
-                    dist_to[v]  = dist_to[u] + cost
+                    dist_to[v] = dist_to[u] + cost
                     ancestor[v] = edge
                     if not in_queue[v]:
                         # SLF: jeśli nowy koszt lepszy niż front kolejki — wstaw na początek
@@ -149,7 +150,7 @@ class MinCostFlow:
         Returns:
             (total_cost, actual_flow)
         '''
-        total_cost  = 0
+        total_cost = 0
         actual_flow = 0
 
         while actual_flow < required_flow:
@@ -169,11 +170,11 @@ class MinCostFlow:
             v = sink
             while v != source:
                 edge = ancestor[v]
-                edge[1]    -= bottleneck    # krawędź prosta: zmniejsz cap
+                edge[1] -= bottleneck    # krawędź prosta: zmniejsz cap
                 edge[3][1] += bottleneck    # krawędź wsteczna: zwiększ cap
                 v = edge[3][0]
 
-            total_cost  += bottleneck * path_cost
+            total_cost += bottleneck * path_cost
             actual_flow += bottleneck
 
         return total_cost, actual_flow
