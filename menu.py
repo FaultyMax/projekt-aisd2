@@ -5,7 +5,7 @@ from nicegui import ui, app
 DEFAULT_DATA = """krasnal, złoto
 kopalnia, złoto, 1, 0, 0"""
 
-# Ścieżka do katalogu z testami
+# Ścieżka do katalogu z testami[SUKCES] Wczytano plik: input0.txt
 TESTS_DIR = './tests'
 
 

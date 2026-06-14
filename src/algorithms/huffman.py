@@ -3,6 +3,7 @@ import os
 import pickle
 from collections import Counter
 
+
 class Node:
     def __init__(self, char, freq):
         self.char = char
@@ -12,6 +13,7 @@ class Node:
 
     def __lt__(self, other):
         return self.freq < other.freq
+
 
 def build_huffman_tree(text):
     freq = Counter(text)
@@ -27,6 +29,7 @@ def build_huffman_tree(text):
         heapq.heappush(heap, merged)
     return heap[0]
 
+
 def build_codes(node, current_code, codes):
     if node is None:
         return
@@ -34,6 +37,7 @@ def build_codes(node, current_code, codes):
         codes[node.char] = current_code
     build_codes(node.left, current_code + "0", codes)
     build_codes(node.right, current_code + "1", codes)
+
 
 def compress_file(input_path, output_path):
     # Odczyt pliku
@@ -64,6 +68,7 @@ def compress_file(input_path, output_path):
     # Zapis do pliku (przechowujemy mapę kodów dla dekompresji)
     with open(output_path, 'wb') as f:
         pickle.dump((padding, codes, byte_array), f)
+
 
 def decompress_file(input_path, output_path):
     # Odczyt pliku

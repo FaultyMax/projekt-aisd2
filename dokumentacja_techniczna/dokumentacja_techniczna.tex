@@ -1,0 +1,375 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[polish]{babel}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{geometry}
+\usepackage{hyperref}
+
+\geometry{margin=1in}
+
+\title{Dokumentacja techniczna dla projektu ,,Krasnoludki''}
+\date{}
+\author{}
+
+\begin{document}
+
+\maketitle
+
+\section*{Problem ogólny}
+Projekt jako całość jest obszerny i na pierwszy rzut oka trudno określić, co jest głównym zadaniem. % [cite: 1]
+Po bliższym zapoznaniu się z treścią okaże się, że zasadne jest rozbicie projektu na kilka odrębnych, choć częściowo powiązanych podproblemów, wynikających z kolejnych akapitów. % [cite: 2]
+
+W prv dwóch akapitach występują problemy grafowe: % [cite: 3]
+\begin{itemize}
+    \item maksymalizacja zysku z wydobycia w grafie dwudzielnym (przyporządkowanie krasnoludków do złóż z uwzględnieniem preferencji), % [cite: 3]
+    \item minimalizacja sumy odległości do pracy bez zmniejszania osiągniętej wartości – co sprowadza się do zadania przepływu kosztem (\emph{min-cost flow}) oraz odpowiedniego przydzielenia krasnoludów którzy nie mają wpływu na zysk. % [cite: 3]
+\end{itemize}
+W projekcie traktujemy te dwa zagadnienia jako osobne podproblemy. % [cite: 4]
+
+Kolejny akapit opisuje problem geometryczny: należy znaleźć minimalną trasę dla księcia, która okrąży wszystkie użytkowane kopalnie. % [cite: 4]
+Zagadnienie to można rozwiązać, wyznaczając otoczkę wypukłą tych punktów. % [cite: 5]
+
+Przedostatni problem dotyczy wyznaczania najgłośniejszego dekametrowca na dowolnym odcinku granicy. % [cite: 5]
+Zostanie on rozwiązany za pomocą drzewa przedziałowego umożliwiającego szybkie zapytania o maksimum w przedziale. % [cite: 6]
+
+Finalnie pozostaje odpowiednie zapisanie wyników – należy to zrobić w sposób oszczędzający miejsce i umożliwiający szybkie wyszukiwanie informacji. % [cite: 7]
+W tym celu zastosujemy algorytm kompresji tekstu oraz odpowiednią strukturę indeksującą. % [cite: 8]
+
+\newpage
+
+\section*{1. Podproblem nr 1 — Optymalny przydział krasnoludków} % [cite: 9]
+
+\subsection*{Dane wejściowe:}
+\begin{itemize}
+    \item $D = \{d_1, d_2, \dots, d_n\}$ --- zbiór krasnoludków % [cite: 9]
+    \item $K = \{k_1, k_2, \dots, k_m\}$ --- zbiór kopalń % [cite: 9]
+    \item $\text{spec}(d) \subseteq M$ --- zbiór minerałów które umie wydobywać krasnolud $d$ % [cite: 9, 10]
+    \item $\text{typ}(k) \in M$ --- typ minerału kopalni $k$ % [cite: 10]
+    \item $c(k) \in \mathbb{N}$ --- pojemność kopalni $k$ (ilu krasnoludków może pracować) % [cite: 10]
+\end{itemize}
+
+\subsection*{Założenia:}
+\begin{itemize}
+    \item $\sum c(k) \ge |D|$ --- suma pojemności wszystkich kopalń $\ge$ liczba krasnoludków (gwarantuje że każdy krasnolud dostanie pracę) % [cite: 10, 11]
+\end{itemize}
+
+\subsection*{Dane wyjściowe:}
+\begin{itemize}
+    \item $F^*$ --- maksymalna liczba optymalnych przydziałów (krasnolud w kopalni zgodnej z jego spec.) % [cite: 11, 12]
+    \item $A_1 \subseteq D \times K$ --- zbiór optymalnych par (krasnolud, kopalnia) % [cite: 12]
+    \item $D_{\text{free}} = D \setminus \{ d : (d,k) \in A_1 \}$ --- krasnoludcy bez optymalnego przydziału % [cite: 12, 13]
+    \item $K_{\text{free}}$ = wolne miejsca po przydziale --- lista kopalń z pozostałą pojemnością % [cite: 13]
+\end{itemize}
+
+\subsection*{Komentarz}
+
+\paragraph{Model grafowy:}
+Budujemy graf skierowany $G = (V, E)$ gdzie: % [cite: 13]
+\[ V = \{S, T\} \cup D \cup K \] % [cite: 13]
+\begin{align*}
+E = & \{ S \rightarrow d : \text{przepustowość } 1 \} \text{ dla każdego } d \in D \\ % [cite: 13]
+& \cup \{ d \rightarrow k : \text{przepustowość } 1 \} \text{ gdy } \text{typ}(k) \in \text{spec}(d) \\ % [cite: 14]
+& \cup \{ k \rightarrow T : \text{przepustowość } c(k) \} \text{ dla każdej } k \in K % [cite: 14]
+\end{align*}
+
+Źródło $S$ jest połączone z każdym krasnoludkiem krawędzią o przepustowości 1 (każdy krasnolud może trafić do dokładnie jednej kopalni). % [cite: 14]
+Krasnolud $d$ jest połączony z kopalnią $k$ gdy typ złoża kopalni należy do specjalizacji krasnoludka. % [cite: 15]
+Każda kopalnia odprowadza przepływ do ujścia $T$ z przepustowością równą swojej pojemności. % [cite: 16]
+Wartość maksymalnego przepływu $S \rightarrow T$ odpowiada maksymalnej liczbie krasnoludków przydzielonych do kopalń zgodnych z ich specjalizacją. % [cite: 17]
+
+\paragraph{Algorytm — Edmonds-Karp:}
+Jest to implementacja algorytmu Forda-Fulkersona gdzie ścieżkę augmentującą wyznaczamy przy pomocy BFS (przeszukiwania wszerz). % [cite: 18]
+Gwarantuje to wybór najkrótszej (pod względem liczby krawędzi) ścieżki w każdej iteracji. % [cite: 19]
+Każda krawędź przechowuje: [cel, przepustowość, krawędź\_wsteczna]. % [cite: 20]
+Krawędź wsteczna o przepustowości 0 umożliwia cofanie przepływu (\emph{augmenting path}). % [cite: 20]
+
+Kroki algorytmu: % [cite: 21]
+\begin{enumerate}
+    \item BFS szuka ścieżki $S \rightarrow \dots \rightarrow T$ w grafie residualnym (tylko krawędzie z $\text{cap} > 0$) % [cite: 21]
+    \item Wyznaczamy wąskie gardło (min przepustowość na ścieżce) % [cite: 21]
+    \item Aktualizujemy przepływ wzdłuż ścieżki i krawędzi wstecznych % [cite: 21]
+    \item Powtarzamy aż BFS nie znajdzie ścieżki % [cite: 21]
+\end{enumerate}
+
+Po zakończeniu algorytmu odczytujemy przydziały: jeśli krawędź $S \rightarrow d$ ma przepływ 1 (przepustowość 0 po aktualizacji), krasnolud $d$ jest przydzielony do kopalni $k$, do której prowadzi krawędź $d \rightarrow k$ z przepływem 1. % [cite: 21, 22]
+
+Krasnoludcy z $D_{\text{free}}$ oraz wolne miejsca w kopalniach ($K_{\text{free}}$) przekazywane są do podproblemu 2 jako dane wejściowe Fazy 2. % [cite: 22]
+
+\paragraph{Złożoność:}
+\begin{itemize}
+    \item Budowanie grafu: $\mathcal{O}(|D| \times |K|)$ % [cite: 22]
+    \item Edmonds-Karp: $\mathcal{O}(V \times E^2)$ gdzie $V = |D| + |K| + 2$, $E = \mathcal{O}(|D| \times |K|)$ % [cite: 22, 23]
+    \item Odczyt przydziałów: $\mathcal{O}(|D| + |K|)$ % [cite: 23]
+\end{itemize}
+
+\newpage
+
+\section*{2. Podproblem nr 2 — Minimalizacja sumarycznej odległości} % [cite: 23]
+
+\subsection*{Dane wejściowe:}
+\begin{itemize}
+    \item $D, K, \text{spec}(d), \text{typ}(k), c(k)$ --- wszystko z podproblemu 1 % [cite: 23]
+    \item $F^*$ --- wynik podproblemu 1 (nieprzekraczalne minimum) % [cite: 23]
+    \item $D_{\text{free}}, K_{\text{free}}$ --- wynik podproblemu 1 % [cite: 24]
+    \item $\text{dist}(d, k) \in \mathbb{R}_{\ge 0}$ --- odległość od domu krasnoludka $d$ do kopalni $k$ (znana dla każdej pary $(d, k)$, generowana losowo z ustalonego przedziału (domyślnie 1–100)) % [cite: 24, 25]
+\end{itemize}
+
+\subsection*{Cel:}
+Znaleźć przydział wszystkich krasnoludków do kopalń minimalizujący sumaryczną odległość, przy zachowaniu liczby optymalnych przydziałów równej $F^*$. % [cite: 25]
+\[ \text{minimize } \sum \text{dist}(d, k) \quad \text{dla wszystkich przydzielonych par } (d, k) \] % [cite: 26]
+
+przy ograniczeniach: % [cite: 26]
+\begin{itemize}
+    \item liczba par $(d,k)$ gdzie $\text{typ}(k) \in \text{spec}(d) = F^*$ % [cite: 26]
+    \item każdy krasnolud przydzielony do dokładnie jednej kopalni % [cite: 26]
+    \item liczba krasnoludków w kopalni $k \le c(k)$ % [cite: 26]
+\end{itemize}
+
+\subsection*{Dane wyjściowe:}
+\begin{itemize}
+    \item $A$ --- pełny przydział wszystkich krasnoludków \{ krasnolud: kopalnia \} % [cite: 26]
+    \item $\text{koszt\_całkowity} = \sum \text{dist}(d, k)$ dla $(d, k) \in A$ % [cite: 27]
+\end{itemize}
+
+\subsection*{Komentarz}
+
+\paragraph{Etap 1 — MCMF dla optymalnych przydziałów:}
+Rozwiązanie opiera się na tym samym grafie co podproblem 1, rozszerzonym o koszty na krawędziach krasnolud$\rightarrow$kopalnia: % [cite: 27]
+\begin{itemize}
+    \item $\text{cost}(d \rightarrow k) = \text{dist}(d, k)$ gdy $\text{typ}(k) \in \text{spec}(d)$ % [cite: 27]
+    \item $\text{cost}(S \rightarrow d) = 0$ % [cite: 27]
+    \item $\text{cost}(k \rightarrow T) = 0$ % [cite: 27]
+\end{itemize}
+Szukamy przepływu o wartości dokładnie $F^*$ o minimalnym koszcie całkowitym. % [cite: 27]
+Etap 1 nie rozszerza wyników Podproblemu 1 — rozwiązuje problem od nowa z kosztami, używając $F^*$ jedynie jako ograniczenia na wymaganą wartość przepływu. % [cite: 28]
+
+\paragraph{Algorytm — Successive Shortest Paths z SPFA:}
+Zamiast BFS do znajdowania ścieżki augmentującej używamy SPFA (\emph{Shortest Path Faster Algorithm} — Bellman-Ford na kolejce dwukierunkowej). % [cite: 29]
+SPFA poprawnie obsługuje ujemne koszty krawędzi wstecznych. % [cite: 30]
+
+\subparagraph{Optymalizacja SLF (Shortest Label First):}
+Jeśli nowy koszt węzła jest mniejszy niż koszt węzła na początku kolejki, wstawiamy go na początek zamiast na koniec. % [cite: 30]
+Przyspiesza to zbieżność w praktycznych przypadkach. % [cite: 31]
+
+Kroki algorytmu: % [cite: 32]
+\begin{enumerate}
+    \item SPFA szuka najtańszej ścieżki $S \rightarrow \dots \rightarrow T$ (minimalizacja kosztu) % [cite: 32]
+    \item Wyznaczamy wąskie gardło % [cite: 32]
+    \item Aktualizujemy przepływ i krawędzie wsteczne (koszt krawędzi wstecznej = $-\text{cost}$) % [cite: 32]
+    \item Powtarzamy aż przepływ osiągnie $F^*$ lub brak ścieżki % [cite: 32]
+\end{enumerate}
+
+\paragraph{Etap 2 — min-cost assignment dla $D_{\text{free}}$:}
+Krasnoludcy z $D_{\text{free}}$ nie mają wpływu na zysk (nie pasują do żadnej kopalni lub kopalnie były pełne). Muszą jednak trafić do wolnych miejsc ($K_{\text{free}}$). % [cite: 32, 33]
+Brak ograniczenia na typ minerału — minimalizujemy tylko dystans. % [cite: 34]
+
+Budujemy osobny mały graf: % [cite: 34]
+\begin{align*}
+V' = & \{S', T'\} \cup D_{\text{free}} \cup K_{\text{free}} \\ % [cite: 34]
+E' = & \{ S' \rightarrow d : \text{cap}=1, \text{cost}=0 \} \text{ dla } d \in D_{\text{free}} \\ % [cite: 34]
+& \cup \{ d \rightarrow k : \text{cap}=1, \text{cost}=\text{dist}(d,k) \} \text{ dla każdej pary } (d \in D_{\text{free}}, k \in K_{\text{free}}) \\ % [cite: 34]
+& \cup \{ k \rightarrow T' : \text{cap}=\text{wolne\_miejsca}(k), \text{cost}=0 \} \text{ dla } k \in K_{\text{free}} % [cite: 35]
+\end{align*}
+
+Na tym grafie uruchamiamy ten sam algorytm Successive Shortest Paths z SPFA. % [cite: 35]
+
+\paragraph{Koszt całkowity:}
+\[ \text{koszt\_całkowity} = \text{koszt\_etapu\_1} + \text{koszt\_etapu\_2} \] % [cite: 36]
+\[ = \sum \text{dist}(d,k) \text{ dla par optymalnych} + \sum \text{dist}(d,k) \text{ dla par z } D_{\text{free}} \] % [cite: 36]
+
+\paragraph{Złożoność:}
+\begin{itemize}
+    \item Generowanie macierzy dist: $\mathcal{O}(|D| \times |K|)$ % [cite: 36]
+    \item Etap 1 — MCMF: $\mathcal{O}(F^* \times V \times E)$ gdzie $V, E$ jak w podproblemie 1 % [cite: 36]
+    \item Etap 2 — MCMF na podgrafie: $\mathcal{O}(|D_{\text{free}}| \times |K_{\text{free}}|^2)$ % [cite: 36, 37]
+    \item Całość pesymistycznie: $\mathcal{O}(|D|^2 \times |D| \times |K|)$ % [cite: 37]
+\end{itemize}
+
+\newpage
+
+\section*{3. Podproblem nr 3 — Minimalna trasa patrolu (Otoczka wypukła)} % [cite: 37]
+
+\subsection*{Opis problemu:}
+Książę codziennie musi okrążyć teren wszystkich użytkowanych kopalń po możliwie najkrótszej zamkniętej trasie. % [cite: 37]
+Kopalnie są punktami na płaszczyźnie o znanych współrzędnych $(x, y)$. % [cite: 38]
+Najkrótsza trasa zamknięta opasująca wszystkie punkty to obwód otoczki wypukłej tych punktów. % [cite: 39]
+
+\subsection*{Dane wejściowe:}
+\begin{itemize}
+    \item $K_{\text{used}} \subseteq K$ --- zbiór użytkowanych kopalń (z przydziału) % [cite: 40]
+    \item $\text{position}(k) = (x, y) \in \mathbb{R}^2$ --- współrzędne kopalni $k$ na płaszczyźnie % [cite: 40]
+\end{itemize}
+
+\subsection*{Dane wyjściowe:}
+\begin{itemize}
+    \item $H = [k_1, k_2, \dots, k_h]$ --- lista kopalń tworzących otoczkę wypukłą w kolejności przeciwnej do ruchu wskazówek zegara (CCW) % [cite: 40, 41]
+    \item $\text{perimeter} = \sum \text{dist}(k_i, k_{i+1})$ --- długość trasy (suma odległości między kolejnymi punktami otoczki, z powrotem do punktu startowego) % [cite: 41, 42]
+\end{itemize}
+
+\subsection*{Komentarz}
+
+\paragraph{Algorytm — Graham Scan:}
+\begin{enumerate}
+    \item Wyznacz pivot: kopalnia o najniższej współrzędnej $y$ (przy remisie: najniższe $x$). Pivot gwarantuje że wszystkie inne punkty leżą powyżej lub na tej samej wysokości. % [cite: 42, 43]
+    \item Posortuj pozostałe kopalnie według kąta biegunowego względem pivota (\texttt{atan2}), przy remisie według odległości od pivota (kwadrat odległości — bez pierwiastka). % [cite: 44]
+    \item Algorytm stosu: \\
+    $\text{stos} \leftarrow [\text{pivot}, \text{pierwsza\_posortowana\_kopalnia}]$ \\
+    dla każdego kolejnego punktu $p$: \\
+    dopóki stos ma $\ge 2$ elementy: % [cite: 45]
+    \begin{itemize}
+        \item[] $p1 \leftarrow$ przedostatni na stosie
+        \item[] $p2 \leftarrow$ ostatni na stosie
+        \item[] $\text{val} \leftarrow (p2.x - p1.x)(p.y - p1.y) - (p2.y - p1.y)(p.x - p1.x)$ % [cite: 46]
+        \item[] jeśli $\text{val} \le 0$: --- skręt w prawo lub punkty współliniowe $\rightarrow$ zdejmij $p2$ ze stosu % [cite: 46]
+        \item[] w przeciwnym razie: przerwij % [cite: 47]
+    \end{itemize}
+    wstaw $p$ na stos % [cite: 47]
+\end{enumerate}
+
+Iloczyn wektorowy $\text{val} > 0$ oznacza skręt w lewo (punkt należy do otoczki). % [cite: 47]
+$\text{val} \le 0$ oznacza skręt w prawo lub współliniowość — punkt jest wewnątrz otoczki. % [cite: 48]
+Stos po zakończeniu zawiera punkty otoczki w kolejności CCW. % [cite: 49]
+
+Implementacja przechowuje historię stanów stosu (pole \texttt{\_\_history}) co umożliwia wizualizację kolejnych kroków algorytmu. % [cite: 50]
+
+\paragraph{Złożoność:}
+\begin{itemize}
+    \item Wyznaczenie pivota: $\mathcal{O}(n)$ % [cite: 51]
+    \item Sortowanie: $\mathcal{O}(n \log n)$ % [cite: 51]
+    \item Przetwarzanie stosu: $\mathcal{O}(n)$ --- każdy punkt wchodzi i wychodzi ze stosu co najwyżej raz % [cite: 51]
+    \item Całość: $\mathcal{O}(n \log n)$ gdzie $n = |K_{\text{used}}|$ % [cite: 51]
+\end{itemize}
+
+\newpage
+
+\section*{4. Podproblem nr 4 — Najgłośniejszy dekametrowiec na odcinku granicy} % [cite: 52]
+
+\subsection*{Opis problemu:}
+Wzdłuż granicy królestwa stoi $n$ dekametrowców (krasnoludki z łukami), każdy na swojej pozycji i z określoną głośnością głosu. % [cite: 52]
+Przy ataku jabłkowym atakowany jest pewien spójny odcinek granicy $[l, r]$. % [cite: 53]
+Należy szybko wyznaczyć najgłośniejszego dekametrowca w tym przedziale — to on wyda rozkaz salwy. % [cite: 54]
+
+\subsection*{Dane wejściowe:}
+\begin{itemize}
+    \item $\text{voices} = [v_0, v_1, \dots, v_{n-1}]$ --- tablica głośności krasnoludków (liczby całkowite) % [cite: 55]
+    \item zapytania $(l, r)$ --- przedział indeksów, 0-indeksowany, $l \le r$ % [cite: 55]
+\end{itemize}
+
+\subsection*{Dane wyjściowe:}
+\begin{itemize}
+    \item $\text{idx} \in [l, r]$ --- indeks najgłośniejszego dekametrowca w przedziale % [cite: 55]
+    \item $\text{voices}[\text{idx}]$ --- jego głośność % [cite: 56]
+\end{itemize}
+
+\subsection*{Komentarz}
+
+\paragraph{Struktura danych — Drzewo przedziałowe (Segment Tree):}
+Drzewo przedziałowe to binarne drzewo, gdzie każdy węzeł przechowuje informację o pewnym przedziale tablicy. % [cite: 56]
+Węzeł dla przedziału $[l, r]$ przechowuje indeks elementu o maksymalnej głośności w $\text{voices}[l..r]$. % [cite: 57]
+
+Reprezentacja tablicowa (1-indeksowana): % [cite: 58]
+\begin{itemize}
+    \item węzeł $i \rightarrow$ lewy syn: $2i$, prawy syn: $2i+1$ % [cite: 58]
+    \item rozmiar tablicy drzewa: $4 \times n$ (pesymistyczne pokrycie) % [cite: 58]
+\end{itemize}
+Węzły przechowują indeksy (nie wartości) — umożliwia to łatwe porównywanie przy remisach (lewy indeks ma pierwszeństwo). % [cite: 58]
+
+\paragraph{Budowanie drzewa — \texttt{\_\_build(node, start, end)}:}
+Liść ($\text{start} == \text{end}$): $\text{tree}[\text{node}] = \text{start}$ \\
+Wewnętrzny: rekurencja na lewą i prawą połowę, $\text{tree}[\text{node}] =$ indeks głośniejszego z dwóch synów % [cite: 59]
+
+\paragraph{Zapytanie — \texttt{\_\_query(node, start, end, l, r)}:}
+Brak przecięcia $[\text{start}, \text{end}] \cap [l, r] = \emptyset \rightarrow$ zwróć sentinel -1 \\
+Pełne pokrycie $[l, r] \subseteq [\text{start}, \text{end}] \rightarrow$ zwróć $\text{tree}[\text{node}]$ % [cite: 59, 60]
+Częściowe: rekurencja na obu synach, zwróć głośniejszy z dwóch wyników (sentinel -1 obsługiwany jako brak wyniku po jednej stronie) % [cite: 60]
+
+\paragraph{Publiczny interfejs:}
+\begin{itemize}
+    \item $\text{query}(l, r) \rightarrow$ indeks najgłośniejszego w przedziale $[l, r]$ % [cite: 60]
+    \item $\text{loudest\_voice}(l, r) \rightarrow$ głośność najgłośniejszego w przedziale $[l, r]$ % [cite: 60, 61]
+\end{itemize}
+
+\paragraph{Złożoność:}
+\begin{itemize}
+    \item Budowanie drzewa: $\mathcal{O}(n)$ % [cite: 61]
+    \item Pojedyncze zapytanie: $\mathcal{O}(\log n)$ % [cite: 61]
+    \item Pamięć: $\mathcal{O}(n)$ % [cite: 61]
+\end{itemize}
+
+\newpage
+
+\section*{5. Podproblem nr 5 — Kompresja i przechowywanie wyników} % [cite: 61]
+
+\subsection*{Opis problemu:}
+Wyniki wszystkich poprzednich podproblemów muszą zostać zapisane w sposób oszczędzający miejsce, z możliwością szybkiego wyszukiwania. % [cite: 61]
+Stosujemy algorytm kompresji Huffmana do zmniejszenia rozmiaru pliku wynikowego. % [cite: 62]
+
+\subsection*{Dane wejściowe:}
+\begin{itemize}
+    \item tekst — ciąg znaków (wyniki projektu, dokumentacja, przydziały krasnoludków) % [cite: 63]
+\end{itemize}
+
+\subsection*{Dane wyjściowe:}
+plik skompresowany (.bin) zawierający: % [cite: 63]
+\begin{itemize}
+    \item \texttt{padding} --- liczba bitów dopełnienia do pełnego bajtu (0–7) % [cite: 63]
+    \item \texttt{codes} --- słownik kodów \{ znak: kod\_binarny \} (potrzebny do dekompresji) % [cite: 63]
+    \item \texttt{byte\_array} --- skompresowane dane jako tablica bajtów % [cite: 63]
+\end{itemize}
+
+\subsection*{Komentarz}
+
+\paragraph{Algorytm — Kodowanie Huffmana:}
+Kompresja Huffmana przypisuje krótsze kody binarne znakom występującym częściej i dłuższe znakom rzadkim, minimalizując całkowity rozmiar zakodowanego tekstu. % [cite: 63, 64]
+
+\paragraph{Budowanie drzewa Huffmana:}
+\begin{enumerate}
+    \item Wyznacz częstotliwość każdego znaku w tekście (\texttt{Counter}). % [cite: 64]
+    \item Utwórz węzły liści dla każdego znaku i wstaw do kopca min (\texttt{heapq}). % [cite: 65]
+    \item Dopóki kopiec ma $> 1$ elementu: % [cite: 66]
+    \begin{itemize}
+        \item[] wyjmij dwa węzły o najniższej częstotliwości (\texttt{node1}, \texttt{node2})
+        \item[] utwórz węzeł wewnętrzny o częstotliwości $\text{node1}.\text{freq} + \text{node2}.\text{freq}$
+        \item[] wstaw nowy węzeł do kopca
+    \end{itemize}
+    \item Korzeń kopca to korzeń drzewa Huffmana. % [cite: 66]
+\end{enumerate}
+
+\paragraph{Generowanie kodów — \texttt{build\_codes(node, current\_code, codes)}:}
+Przechodzenie drzewa w głąb (DFS): % [cite: 67]
+\begin{itemize}
+    \item lewy syn $\rightarrow$ doklejamy "0" do kodu % [cite: 67]
+    \item prawy syn $\rightarrow$ doklejamy "1" do kodu % [cite: 67]
+    \item liść $\rightarrow$ zapisujemy kod znaku do słownika \texttt{codes} % [cite: 67]
+\end{itemize}
+
+\paragraph{Kodowanie tekstu:}
+Każdy znak zastępujemy jego kodem binarnym. % [cite: 67]
+Sklejamy wszystkie kody w jeden ciąg bitów. % [cite: 68]
+Dopełniamy do wielokrotności 8 bitów (\texttt{padding} zerami). % [cite: 68]
+Konwertujemy ciąg bitów na tablicę bajtów (po 8 bitów = 1 bajt). % [cite: 69]
+
+\paragraph{Zapis do pliku:}
+Używamy \texttt{pickle} do serializacji krotki (\texttt{padding}, \texttt{codes}, \texttt{byte\_array}). % [cite: 70]
+Przechowanie słownika \texttt{codes} jest niezbędne do poprawnej dekompresji. % [cite: 71]
+
+\paragraph{Dekompresja:}
+\begin{enumerate}
+    \item Wczytaj (\texttt{padding}, \texttt{codes}, \texttt{byte\_array}) z pliku. % [cite: 71]
+    \item Zamień bajty z powrotem na ciąg bitów (\texttt{zfill} do 8 cyfr). % [cite: 72]
+    \item Usuń \texttt{padding} z końca ciągu. % [cite: 72]
+    \item Odwróć słownik: $\text{reverse\_codes} = \{ \text{kod}: \text{znak} \}$. % [cite: 73]
+    \item Czytaj bity jeden po drugim, gdy aktualny prefiks istnieje w \texttt{reverse\_codes} --- zapisz znak i zacznij od nowa. % [cite: 73]
+\end{enumerate}
+
+\paragraph{Złożoność:}
+\begin{itemize}
+    \item Budowanie drzewa: $\mathcal{O}(n \log n)$ gdzie $n =$ liczba unikalnych znaków ($\max 256$) % [cite: 74]
+    \item Kodowanie tekstu: $\mathcal{O}(|\text{tekst}|)$ % [cite: 74]
+    \item Dekodowanie: $\mathcal{O}(|\text{tekst}| \times \text{długość\_kodu})$ pesymistycznie $\mathcal{O}(|\text{tekst}| \times n)$ % [cite: 74]
+\end{itemize}
+Kompresja w praktyce osiąga redukcję rozmiaru o 20–50\% dla typowych tekstów. % [cite: 74]
+
+\end{document}

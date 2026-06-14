@@ -1,4 +1,10 @@
+
 import random
+from pathlib import Path
+from src.domain.dwarf import Dwarf
+from src.domain.mine import Mine
+
+# TODO: add safeguards, maybe a better distribution algo, technically there can be a collision of points
 
 MINERALS = [
     "złoto",
@@ -15,6 +21,15 @@ MINERALS = [
     "kobalt",
     "mithril"
 ]
+
+
+def parse_float_input(prompt: str):
+    while True:
+        try:
+            value = float(input(prompt))
+            return round(value, 2)
+        except ValueError:
+            print("Wymogiem jest podanie liczby wymiernej.")
 
 
 def parse_int_input(prompt: str, min_value=1):
@@ -42,7 +57,112 @@ def random_point(x_min, x_max, y_min, y_max):
     return (round(x, 2), round(y, 2))
 
 
-def generate_only_dwarves(dwarf_count=None, pool_size=None, min_pref=None, max_pref=None, filename=None, fixed_pool=None):
+def generate_basic_data(
+    dwarf_count: int | None = None,
+    dwarf_pref_range: tuple[int, int] | None = None,
+    mine_count: int | None = None,
+    minerals: tuple | None = None,
+    mine_capacity: int | None = None,
+    range_x: tuple[float, float] | None = None,
+    range_y: tuple[float, float] | None = None,
+    voice_count: int | None = None,
+    voices_range: tuple[int, int] | None = None,
+    save_to_file: bool = False,
+    filename: str | None = None,
+):
+    '''Generuje przyjmowalne dane do algorytmów rozwiazujących problemy projektowe.'''
+
+    dwarf_list = []
+    mine_list = []
+    voice_list = []
+
+    if dwarf_count is None:
+        dwarf_count = parse_int_input("NUMBER OF DWARVES NEEDED: ")
+
+    if mine_count is None:
+        mine_count = parse_int_input("NUMBER OF MINES NEEDED: ")
+
+    if minerals is None:
+
+        pool_size = parse_int_input("NUMBER OF MINERALS NEEDED: ")
+
+        if len(MINERALS) >= pool_size:
+            minerals = tuple(random.sample(MINERALS, pool_size))
+        else:
+            minerals = tuple(["minerał" + str(i) for i in range(1, pool_size+1)])
+
+    if dwarf_pref_range is None:  # Fine, then we do 1 to len(minerals)
+        dwarf_pref_range = (1, len(minerals))
+
+    if mine_capacity is None or mine_capacity < dwarf_count:
+        mine_capacity = dwarf_count
+
+    if range_x is None:
+        x_min = parse_float_input("MINIMUM X-AXIS VALUE: ")
+        x_max = parse_float_input("MAXIMUM X-AXIS VALUE: ")
+        range_x = (x_min, x_max)
+
+    if range_y is None:
+        y_min = parse_float_input("MINIMUM Y-AXIS VALUE: ")
+        y_max = parse_float_input("MAXIMUM Y-AXIS VALUE: ")
+        range_y = (y_min, y_max)
+
+    if voice_count is None:
+        voice_count = parse_int_input("NUMBER OF VOICES: ")
+
+    if voices_range is None:
+        voice_min = parse_int_input("MINIMUM VOICE VOLUME: ")
+        voice_max = parse_int_input("MAXIMUM VOICE VOLUME: ")
+        voices_range = (voice_min, voice_max)
+
+    # Now we can start generating
+
+    capacity_range = random_distribution(mine_count, mine_capacity)
+
+    dwarf_list = [Dwarf(tuple(random.sample(minerals, random.randint(dwarf_pref_range[0], dwarf_pref_range[1])))) for x in range(dwarf_count)]
+    mine_list = [Mine(random.choice(minerals), capacity_range[x], random_point(range_x[0], range_x[1], range_y[0], range_y[1])) for x in range(mine_count)]
+    voice_list = [random.randint(voices_range[0], voices_range[1]) for x in range(voice_count)]
+
+    print(dwarf_list)
+    print(mine_list)
+    print(voice_list)
+
+    # save it if you want
+
+    if save_to_file:
+
+        if filename is None:
+            filename = input("FILENAME: ")
+
+        if not filename.endswith(".txt"):
+            filename += ".txt"
+
+        Path("tests").mkdir(exist_ok=True)
+
+        if not filename.startswith("tests/"):
+            filename = f"tests/{filename}"
+
+        with open(filename, "w", encoding="utf-8") as f:
+
+            for dwarf in dwarf_list:
+                f.write(f"krasnal {" ".join(dwarf.preferences)}\n")
+
+            for mine in mine_list:
+                f.write(f"kopalnia {mine.mine_type} {mine.capacity} {mine.position[0]} {mine.position[1]}\n")
+
+            f.write(f"glos {" ".join([str(x) for x in voice_list])}\n")
+
+    return dwarf_list, mine_list, voice_list
+
+
+def generate_only_dwarves(
+    dwarf_count=None, 
+    pool_size=None, 
+    min_pref=None, 
+    max_pref=None, 
+    filename=None, 
+    fixed_pool=None
+        ):
 
     print("\n⚙️ GENEROWANIE KRASNOLUDÓW ⚙️\n")
 
@@ -136,34 +256,11 @@ def generate_only_mines():
 def main():
     #  generate_only_dwarves(100, 6, 1, 6, "krasnale", fixed_pool=["cynk", "magnez", "tytan", "mithril", "miedź", "żelazo"])
     #  generate_only_mines()
+    generate_basic_data(
+        50, (1, 4), 10, tuple(MINERALS[:6]), 60, (-10, 10), (-10, 10), 100, (1, 10), True, None
+    )
     pass
 
 
 if __name__ == "__main__":
     main()
-
-'''
-
-Generator Krasnali ->
-* zakladamy ze mamy baze z nazwami mineralow  
-wyznacz z bazy losowe nazwy mineralow
-w zaleznosci od preferencji uzytkownika (granica dolna i gorna) daj liste z mineralami ( ilosc mineralow to granica gorna )
-jeżeli użytkownik poda liczbę n-minerałów która przekracza ilość minerałów w bazie, stwórz listę z 
-napisami (minerał1, minerał2, ..., n), oczywiście w preferencjach minerały nie mogą sie powtarzać
-
-jak działa program?
-
-generator pyta: wygenerować krasnale, kopalnie czy oba?
-
-jesli uzytkownik chciał generować krasnale ->
-
-generator pyta: ile minerałów będzie posiadać lista losowania? (Z której beda losowane minerały do preferencji)
-
-generator pyta: ile minimalnie i maksymalnie powinien mieć minerałów w preferencjach?
-
-rekord generowanych danych wygląda następujaco:
-krasnal : mineral1, mineral2, mineral3, ...
-
-generator pyta: jak nazwać plik gdzie wygenerowane będą dane?
-
-'''

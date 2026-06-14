@@ -1,0 +1,61 @@
+krasnal żelazo srebro miedź ołów
+krasnal żelazo
+krasnal ołów srebro żelazo miedź
+krasnal srebro
+krasnal ołów rtęć złoto
+krasnal złoto
+krasnal rtęć
+krasnal złoto miedź rtęć
+krasnal złoto ołów
+krasnal srebro rtęć żelazo
+krasnal żelazo złoto
+krasnal ołów
+krasnal miedź srebro rtęć żelazo
+krasnal ołów srebro
+krasnal złoto srebro
+krasnal ołów miedź
+krasnal żelazo rtęć
+krasnal rtęć złoto
+krasnal rtęć złoto
+krasnal złoto
+krasnal rtęć ołów żelazo miedź
+krasnal srebro rtęć żelazo
+krasnal miedź srebro
+krasnal rtęć srebro miedź ołów
+krasnal żelazo miedź
+krasnal złoto
+krasnal rtęć złoto miedź srebro
+krasnal żelazo złoto
+krasnal rtęć
+krasnal miedź złoto ołów
+krasnal rtęć ołów
+krasnal rtęć ołów żelazo
+krasnal miedź
+krasnal miedź złoto rtęć żelazo
+krasnal złoto ołów
+krasnal srebro
+krasnal złoto srebro ołów rtęć
+krasnal miedź
+krasnal żelazo złoto srebro
+krasnal miedź
+krasnal żelazo ołów rtęć złoto
+krasnal rtęć
+krasnal ołów złoto miedź
+krasnal rtęć
+krasnal złoto ołów srebro
+krasnal złoto żelazo miedź
+krasnal srebro
+krasnal ołów
+krasnal miedź żelazo srebro ołów
+krasnal ołów rtęć złoto
+kopalnia srebro 3 3.32 -4.35
+kopalnia złoto 8 7.64 -7.81
+kopalnia ołów 8 -8.9 -4.28
+kopalnia srebro 5 0.6 3.1
+kopalnia miedź 5 7.16 -6.9
+kopalnia złoto 7 6.87 0.42
+kopalnia żelazo 7 -6.02 3.29
+kopalnia miedź 10 4.57 -0.15
+kopalnia rtęć 2 2.72 -6.57
+kopalnia złoto 5 -8.05 5.28
+glos 5 10 9 9 4 3 10 4 10 5 8 2 9 4 3 8 8 8 3 8 6 3 6 3 7 7 7 5 6 2 7 4 1 10 6 9 7 5 1 4 2 8 2 1 5 6 9 5 2 10 1 8 5 9 6 1 10 9 6 2 9 4 10 4 4 6 7 10 10 9 5 3 1 8 6 7 3 6 8 3 5 4 8 2 2 8 3 3 8 6 1 1 8 10 6 3 8 3 2 6
