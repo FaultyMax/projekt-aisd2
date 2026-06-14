@@ -30,7 +30,7 @@ class MaxFlow:
                     queue.append(v)
         return None
 
-    def edmonds_karp(self, source, sink) -> int:
+    def edmonds_karp(self, source: str, sink: str) -> int:
         ''' I know documentation is important but give me a break '''
 
         max_flow = 0

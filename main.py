@@ -36,7 +36,7 @@ for m in hull_finder.hull:
 #  visualize_convex_hull(hull_finder)
 
 
-list_with_dwarves, list_with_mines, voices = parse_data("/home/favltr0n/MMJ5/tests/.ignored/test.txt")
+list_with_dwarves, list_with_mines, voices = parse_data("/home/favltr0n/MMJ5/tests/test.txt")
 
 my_graph = build_graph(list_with_dwarves, list_with_mines)
 
@@ -50,8 +50,8 @@ dist = generate_dist_matrix(list_with_dwarves, list_with_mines)
 
 print(f"maksymalny zysk: {zysk}")
 
-for i, v in dist.items():
-    print(f"Dystans {i}: {v}")
+#for i, v in dist.items():
+#    print(f"Dystans {i}: {v}")
 
 problem2 = MinCostFlow(list_with_dwarves, list_with_mines, przypisani, nieprzypisani, wolne_miejsca, dist)
 
