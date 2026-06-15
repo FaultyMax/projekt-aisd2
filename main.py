@@ -3,6 +3,7 @@ from src.domain.dwarf import Dwarf
 from src.domain.mine import Mine
 from src.application.build_graph import build_graph
 from src.algorithms.max_flow import MaxFlow
+from src.algorithms.optimal_assignment import OptimalAssignment
 from src.algorithms.convex_hull import ConvexHull
 from src.algorithms.huffman import compress_file, decompress_file
 from src.algorithms.min_cost_flow import MinCostFlow, generate_dist_matrix
@@ -48,15 +49,9 @@ przypisani, nieprzypisani, wolne_miejsca = problem1.get_assignments("S", "T")
 
 dist = generate_dist_matrix(list_with_dwarves, list_with_mines)
 
-print(f"maksymalny zysk: {zysk}")
+problemI_II = OptimalAssignment(list_with_dwarves, list_with_mines, dist)
 
-#for i, v in dist.items():
-#    print(f"Dystans {i}: {v}")
+assigned, total_cost, F_star = problemI_II.solve()
 
-problem2 = MinCostFlow(list_with_dwarves, list_with_mines, przypisani, nieprzypisani, wolne_miejsca, dist)
+print(assigned)
 
-full_assignment, total_cost = problem2.solve(zysk)
-
-print(f"Całkowity dystans: {total_cost}")
-for dwarf, mine in full_assignment.items():
-    print(f"  {dwarf} → {mine}")

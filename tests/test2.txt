@@ -1,0 +1,541 @@
+krasnal -70.01 -77.25 żelazo miedź ołów
+krasnal 11.95 -30.34 miedź cynk złoto srebro ołów
+krasnal -35.18 -9.6 złoto
+krasnal 49.54 -34.61 cynk srebro
+krasnal -38.84 -51.94 srebro miedź
+krasnal -12.01 6.23 ołów złoto miedź
+krasnal 69.48 85.15 srebro żelazo rtęć miedź ołów
+krasnal 74.05 54.44 srebro złoto
+krasnal -0.11 -44.67 miedź ołów złoto cynk
+krasnal -83.42 -26.42 miedź rtęć
+krasnal 84.45 42.97 cynk srebro żelazo
+krasnal 6.34 -68.67 srebro cynk żelazo
+krasnal -7.58 24.83 złoto
+krasnal 95.63 -46.09 miedź cynk ołów
+krasnal 15.09 79.92 ołów żelazo złoto srebro
+krasnal -87.31 -57.18 cynk żelazo złoto
+krasnal -30.17 -14.45 ołów cynk rtęć
+krasnal 4.41 -95.0 ołów cynk
+krasnal 31.83 -51.25 srebro rtęć
+krasnal 20.3 88.34 rtęć złoto miedź cynk srebro
+krasnal 30.06 -37.67 żelazo rtęć miedź złoto
+krasnal -15.74 42.18 srebro ołów żelazo cynk złoto
+krasnal -60.71 -38.53 rtęć miedź żelazo złoto cynk
+krasnal 1.22 -60.8 srebro
+krasnal 31.5 -88.52 żelazo rtęć
+krasnal 14.05 -12.46 żelazo cynk srebro ołów
+krasnal -27.54 3.9 rtęć miedź żelazo srebro
+krasnal -88.78 64.89 złoto
+krasnal 18.33 -18.53 żelazo miedź
+krasnal 77.16 45.89 miedź rtęć ołów cynk
+krasnal 12.84 66.87 miedź srebro
+krasnal 3.39 34.98 rtęć złoto ołów srebro
+krasnal -86.7 -68.51 złoto
+krasnal -18.77 42.19 złoto
+krasnal 79.41 -40.23 rtęć miedź
+krasnal 82.68 -91.17 rtęć ołów cynk złoto
+krasnal -0.49 -48.28 złoto cynk
+krasnal 28.18 52.65 ołów żelazo srebro cynk miedź
+krasnal 29.98 -55.6 ołów cynk rtęć
+krasnal -81.51 -54.82 żelazo ołów miedź
+krasnal -19.25 -6.86 srebro cynk rtęć żelazo
+krasnal 91.22 -84.16 rtęć złoto
+krasnal 0.82 -96.46 złoto
+krasnal 97.28 76.52 złoto
+krasnal -47.35 20.55 cynk miedź
+krasnal 17.9 -62.65 srebro miedź ołów cynk żelazo
+krasnal -66.86 -56.53 rtęć srebro miedź cynk żelazo
+krasnal -6.6 -42.77 żelazo złoto
+krasnal 37.51 5.23 żelazo ołów
+krasnal -22.46 56.83 srebro cynk złoto miedź żelazo
+krasnal 52.49 90.67 srebro złoto rtęć
+krasnal -48.38 46.99 rtęć srebro ołów złoto miedź
+krasnal -80.97 -92.09 rtęć ołów miedź
+krasnal -76.23 -77.26 miedź rtęć złoto cynk
+krasnal 27.91 35.98 miedź cynk srebro rtęć ołów
+krasnal 54.07 -81.33 rtęć cynk srebro miedź
+krasnal 87.86 -38.65 cynk ołów żelazo
+krasnal -43.07 12.87 srebro cynk
+krasnal -91.06 -73.57 rtęć cynk
+krasnal -58.19 39.49 złoto ołów rtęć
+krasnal -78.77 -59.34 miedź złoto
+krasnal -18.84 -50.74 srebro miedź
+krasnal -71.34 -23.78 rtęć ołów żelazo
+krasnal -64.37 -32.6 żelazo miedź ołów
+krasnal 87.73 -12.18 rtęć żelazo cynk srebro
+krasnal 93.7 71.98 cynk miedź
+krasnal -46.26 -37.37 cynk żelazo srebro miedź rtęć
+krasnal -55.16 5.92 rtęć złoto
+krasnal 27.86 56.85 żelazo srebro ołów złoto
+krasnal 67.64 -21.35 srebro miedź żelazo
+krasnal -96.35 -5.35 żelazo rtęć
+krasnal -33.48 -8.8 cynk srebro żelazo rtęć
+krasnal -89.17 -42.42 ołów rtęć
+krasnal 52.83 55.23 żelazo ołów srebro miedź rtęć
+krasnal -94.78 -75.27 srebro rtęć złoto cynk ołów
+krasnal -17.96 -0.94 srebro rtęć
+krasnal -23.15 76.6 złoto miedź srebro
+krasnal -83.81 -32.07 złoto miedź
+krasnal -90.04 -95.79 miedź rtęć srebro ołów złoto
+krasnal 75.94 45.2 rtęć cynk ołów miedź srebro
+krasnal 27.11 64.01 cynk żelazo złoto srebro
+krasnal -93.42 -31.88 miedź cynk złoto srebro
+krasnal 62.44 -8.43 miedź rtęć ołów
+krasnal 17.08 78.01 żelazo rtęć złoto
+krasnal 50.24 -85.68 miedź żelazo cynk
+krasnal 39.79 -40.99 miedź srebro cynk
+krasnal -54.06 -35.94 cynk rtęć złoto srebro żelazo
+krasnal -70.98 -98.78 żelazo cynk rtęć
+krasnal -95.11 -31.02 żelazo cynk rtęć ołów złoto
+krasnal 98.46 -91.23 srebro żelazo
+krasnal -82.47 -58.6 żelazo cynk srebro miedź
+krasnal -33.53 -91.02 rtęć miedź ołów cynk
+krasnal -32.45 41.63 srebro ołów cynk złoto
+krasnal 61.9 48.92 cynk srebro
+krasnal -98.66 23.28 rtęć złoto miedź ołów
+krasnal -61.07 -98.56 srebro złoto
+krasnal -0.78 -5.25 cynk żelazo
+krasnal -15.36 -19.75 srebro rtęć ołów złoto cynk
+krasnal -67.89 -81.68 złoto rtęć
+krasnal 67.28 62.0 srebro żelazo złoto cynk
+krasnal -50.26 -78.65 miedź cynk
+krasnal -50.49 84.3 miedź rtęć
+krasnal -24.18 -41.52 cynk żelazo
+krasnal 96.69 -74.09 złoto miedź cynk
+krasnal -6.25 85.81 cynk żelazo ołów srebro
+krasnal -58.58 -38.53 złoto cynk żelazo srebro
+krasnal -13.74 66.64 cynk żelazo miedź złoto
+krasnal 3.67 83.51 cynk ołów rtęć srebro
+krasnal -44.61 16.53 srebro rtęć żelazo złoto ołów
+krasnal 74.24 63.29 miedź srebro rtęć żelazo ołów
+krasnal 99.37 -55.11 żelazo cynk
+krasnal 13.87 -18.51 żelazo złoto cynk ołów
+krasnal -28.13 65.71 cynk ołów żelazo złoto
+krasnal -78.97 -18.65 złoto srebro cynk żelazo miedź
+krasnal 69.73 -97.91 cynk złoto
+krasnal 77.85 -24.53 ołów miedź srebro żelazo
+krasnal 10.32 -93.27 rtęć miedź srebro złoto żelazo
+krasnal 65.3 74.16 miedź rtęć
+krasnal 38.99 47.56 żelazo ołów
+krasnal -19.83 -55.55 cynk ołów
+krasnal -82.87 11.69 miedź złoto cynk ołów
+krasnal 80.19 -44.91 cynk złoto
+krasnal 13.89 18.63 ołów miedź srebro cynk żelazo
+krasnal -61.04 16.45 cynk żelazo rtęć
+krasnal -12.26 -53.19 miedź żelazo
+krasnal 27.58 -26.06 żelazo srebro ołów złoto
+krasnal 41.06 21.64 żelazo rtęć cynk
+krasnal -35.02 23.01 ołów żelazo złoto miedź
+krasnal 72.18 37.69 cynk miedź żelazo ołów
+krasnal -56.24 -93.2 cynk rtęć
+krasnal -59.1 83.87 ołów żelazo srebro złoto miedź
+krasnal -51.15 52.66 ołów żelazo srebro
+krasnal 59.06 27.28 złoto miedź srebro cynk żelazo
+krasnal 31.4 37.66 miedź żelazo cynk ołów
+krasnal 28.91 -36.49 cynk ołów złoto
+krasnal -68.24 -75.49 srebro ołów
+krasnal 35.22 -36.83 ołów srebro rtęć
+krasnal -38.66 -11.65 żelazo miedź srebro
+krasnal 85.86 70.62 złoto żelazo miedź cynk srebro
+krasnal 37.34 23.29 srebro rtęć
+krasnal -93.01 -56.41 złoto rtęć cynk żelazo
+krasnal -42.08 -24.22 rtęć miedź złoto srebro
+krasnal -62.29 -12.45 miedź srebro cynk
+krasnal 38.23 73.83 cynk żelazo
+krasnal 25.12 24.73 rtęć miedź
+krasnal 71.22 51.07 ołów miedź srebro rtęć cynk
+krasnal 29.72 -52.32 żelazo srebro cynk ołów rtęć
+krasnal -81.84 75.26 złoto srebro żelazo rtęć
+krasnal -93.24 -59.38 ołów rtęć cynk złoto
+krasnal 6.41 46.17 cynk złoto rtęć
+krasnal 73.59 75.47 żelazo rtęć cynk miedź
+krasnal -78.09 16.69 srebro żelazo
+krasnal 9.38 86.29 miedź rtęć żelazo cynk
+krasnal 1.7 65.62 miedź rtęć cynk
+krasnal -83.92 -56.83 srebro ołów cynk
+krasnal 7.59 6.64 miedź złoto cynk
+krasnal -69.53 90.07 ołów złoto
+krasnal -47.0 -93.23 cynk miedź żelazo rtęć srebro
+krasnal -49.81 63.27 złoto ołów cynk rtęć
+krasnal -98.0 -77.47 ołów cynk złoto rtęć
+krasnal -17.76 87.28 złoto cynk żelazo ołów srebro
+krasnal 50.08 -67.8 złoto żelazo
+krasnal 30.97 -20.8 złoto rtęć srebro
+krasnal 85.31 14.9 ołów rtęć żelazo
+krasnal 81.98 -24.96 złoto żelazo
+krasnal 87.1 85.98 żelazo złoto
+krasnal -5.87 -71.48 rtęć ołów złoto
+krasnal 97.42 55.21 ołów srebro żelazo cynk złoto
+krasnal 14.51 23.38 żelazo cynk ołów
+krasnal -83.1 19.34 rtęć srebro
+krasnal -84.18 -32.87 miedź srebro cynk żelazo ołów
+krasnal -98.7 37.81 miedź srebro żelazo złoto cynk
+krasnal 54.46 34.44 cynk złoto srebro miedź ołów
+krasnal -27.33 -59.19 złoto ołów miedź rtęć
+krasnal -26.88 63.79 miedź żelazo
+krasnal -62.42 -10.4 ołów cynk złoto rtęć
+krasnal -75.98 2.48 cynk rtęć srebro złoto ołów
+krasnal -61.37 81.83 rtęć srebro żelazo miedź
+krasnal 46.63 75.34 złoto rtęć żelazo ołów miedź
+krasnal -32.82 -93.8 rtęć złoto żelazo miedź
+krasnal -0.05 -67.58 złoto żelazo rtęć
+krasnal 25.5 86.54 rtęć srebro ołów żelazo
+krasnal -56.38 -73.74 ołów żelazo złoto rtęć cynk
+krasnal 95.13 -67.28 cynk srebro żelazo ołów miedź
+krasnal -7.8 3.49 srebro rtęć ołów żelazo cynk
+krasnal 62.09 64.53 złoto cynk ołów srebro żelazo
+krasnal -90.56 36.23 rtęć żelazo cynk złoto
+krasnal -59.81 66.68 ołów miedź żelazo cynk
+krasnal 16.97 -15.37 złoto srebro cynk rtęć miedź
+krasnal 87.12 45.74 żelazo złoto cynk
+krasnal 69.24 80.12 srebro cynk żelazo miedź
+krasnal -25.32 -25.12 złoto rtęć ołów srebro miedź
+krasnal -32.79 -67.1 miedź żelazo ołów cynk
+krasnal -9.66 53.94 cynk miedź
+krasnal 38.35 88.76 rtęć cynk złoto
+krasnal -33.48 62.16 srebro żelazo rtęć złoto miedź
+krasnal -15.18 70.64 miedź srebro żelazo ołów rtęć
+krasnal -88.55 26.59 ołów cynk srebro
+krasnal -75.8 51.31 żelazo ołów złoto
+krasnal -8.01 31.07 rtęć ołów żelazo cynk
+krasnal -89.55 50.49 cynk srebro złoto
+krasnal 39.21 -86.37 miedź żelazo
+krasnal -85.55 63.86 ołów złoto
+krasnal 79.16 74.53 żelazo ołów rtęć srebro
+krasnal 76.17 92.72 srebro cynk miedź żelazo
+krasnal 97.54 -7.59 cynk złoto ołów żelazo srebro
+krasnal 4.78 77.04 rtęć ołów cynk srebro
+krasnal 99.06 98.77 ołów srebro
+krasnal 99.76 -54.24 złoto rtęć cynk
+krasnal -98.14 -96.18 miedź cynk srebro
+krasnal -43.47 -3.07 ołów złoto rtęć miedź
+krasnal 96.87 -2.05 rtęć złoto żelazo miedź cynk
+krasnal -59.02 -65.36 rtęć srebro cynk złoto żelazo
+krasnal -45.65 47.51 srebro cynk miedź
+krasnal 63.87 42.12 cynk srebro rtęć ołów miedź
+krasnal -10.99 62.32 miedź cynk rtęć
+krasnal 82.48 55.43 żelazo miedź złoto
+krasnal -48.77 68.52 złoto rtęć miedź ołów srebro
+krasnal -49.45 -65.08 cynk złoto ołów żelazo
+krasnal -44.21 2.05 miedź ołów
+krasnal -30.45 -14.51 ołów rtęć miedź srebro
+krasnal -7.99 74.66 złoto cynk
+krasnal -44.03 -81.8 żelazo cynk
+krasnal -69.01 4.0 ołów cynk miedź
+krasnal -47.93 -73.2 cynk miedź srebro rtęć
+krasnal -6.55 48.13 miedź ołów rtęć srebro cynk
+krasnal 67.97 41.49 srebro żelazo
+krasnal -74.52 -92.92 cynk żelazo
+krasnal -43.42 63.43 żelazo miedź srebro
+krasnal 20.75 68.72 srebro żelazo ołów złoto cynk
+krasnal -79.11 -11.01 rtęć srebro cynk
+krasnal -48.35 68.03 ołów żelazo złoto miedź
+krasnal 14.83 75.56 miedź złoto srebro ołów
+krasnal 17.77 40.54 żelazo rtęć miedź ołów cynk
+krasnal 69.66 -3.52 ołów rtęć cynk srebro
+krasnal 93.18 -85.49 żelazo miedź ołów srebro
+krasnal -16.51 -37.87 rtęć ołów żelazo
+krasnal 18.9 -95.13 żelazo srebro miedź
+krasnal 7.05 -39.48 cynk srebro żelazo miedź ołów
+krasnal 16.44 -89.64 rtęć miedź żelazo złoto srebro
+krasnal 27.78 -9.2 żelazo ołów złoto srebro miedź
+krasnal 45.62 15.61 cynk żelazo
+krasnal -61.54 44.09 miedź rtęć ołów złoto cynk
+krasnal -80.54 -74.92 cynk rtęć miedź złoto żelazo
+krasnal 15.91 -70.75 cynk złoto żelazo srebro miedź
+krasnal -84.23 -79.04 żelazo cynk rtęć złoto
+krasnal -34.28 -74.89 srebro rtęć
+krasnal -86.45 -44.82 srebro rtęć
+krasnal -9.29 -82.32 cynk żelazo srebro miedź
+krasnal 41.52 -40.97 rtęć srebro miedź złoto
+krasnal -62.46 -95.21 złoto ołów żelazo miedź cynk
+krasnal -54.96 -20.57 ołów rtęć złoto
+krasnal -30.9 -77.31 cynk rtęć ołów
+krasnal -59.24 44.51 złoto rtęć srebro
+krasnal -32.05 -17.92 żelazo rtęć miedź ołów
+krasnal 21.4 -2.14 rtęć ołów cynk żelazo złoto
+krasnal -89.02 -80.82 srebro żelazo
+krasnal 20.17 63.96 cynk ołów srebro
+krasnal -85.36 -62.66 miedź złoto żelazo
+krasnal 49.74 65.13 cynk złoto miedź rtęć srebro
+krasnal 83.65 63.74 złoto miedź rtęć srebro żelazo
+krasnal 66.88 35.5 złoto żelazo
+krasnal 8.81 -57.81 miedź ołów cynk
+krasnal 94.33 -89.54 srebro rtęć cynk miedź złoto
+krasnal -14.33 -20.9 miedź rtęć ołów żelazo złoto
+krasnal 75.6 69.37 ołów żelazo srebro cynk złoto
+krasnal 93.97 90.53 miedź złoto
+krasnal -55.38 -28.28 miedź ołów cynk
+krasnal -45.01 59.02 złoto żelazo
+krasnal -9.33 86.43 srebro rtęć
+krasnal -84.23 37.24 cynk miedź rtęć złoto
+krasnal -78.33 -59.83 srebro rtęć
+krasnal 8.94 97.48 rtęć cynk złoto żelazo
+krasnal 44.3 -89.76 cynk rtęć
+krasnal 31.89 97.52 miedź srebro żelazo ołów rtęć
+krasnal 85.38 90.87 rtęć miedź żelazo ołów
+krasnal -57.96 -89.06 srebro złoto miedź rtęć
+krasnal 13.05 -44.03 miedź ołów srebro
+krasnal -48.43 -61.29 żelazo srebro rtęć złoto cynk
+krasnal 38.0 21.56 cynk miedź ołów żelazo
+krasnal 26.88 -27.27 żelazo srebro rtęć złoto
+krasnal 18.35 -28.42 srebro ołów
+krasnal -52.56 -46.69 rtęć żelazo miedź cynk ołów
+krasnal -5.22 -54.44 rtęć złoto żelazo srebro
+krasnal -16.77 17.24 srebro rtęć cynk złoto żelazo
+krasnal -67.8 15.98 żelazo srebro
+krasnal 96.0 -73.22 ołów złoto cynk miedź srebro
+krasnal 85.6 -89.6 srebro cynk rtęć
+krasnal -57.83 26.12 cynk srebro żelazo rtęć
+krasnal -84.11 -40.59 cynk ołów złoto miedź
+krasnal 60.41 -41.95 rtęć cynk ołów
+krasnal -33.54 87.21 ołów żelazo złoto cynk rtęć
+krasnal 79.9 -43.98 rtęć miedź
+krasnal -31.03 3.22 rtęć miedź cynk
+krasnal 87.12 -22.84 złoto cynk
+krasnal 29.47 -71.55 złoto srebro miedź cynk
+krasnal 9.29 -27.07 miedź żelazo
+krasnal 87.5 93.22 rtęć ołów
+krasnal 24.81 38.68 cynk miedź ołów żelazo
+krasnal -11.9 21.68 miedź srebro
+krasnal 84.98 -73.4 srebro cynk miedź ołów rtęć
+krasnal -29.2 -20.08 złoto miedź rtęć
+krasnal -70.25 -55.22 srebro rtęć żelazo
+krasnal 96.71 -70.71 srebro ołów żelazo miedź
+krasnal -44.59 -85.23 żelazo cynk złoto
+krasnal 62.47 38.7 żelazo rtęć
+krasnal 11.22 49.69 ołów srebro żelazo rtęć cynk
+krasnal -74.08 73.17 srebro ołów cynk
+krasnal 77.73 44.3 ołów rtęć cynk żelazo złoto
+krasnal -8.24 41.66 srebro rtęć złoto miedź ołów
+krasnal 17.02 -21.83 rtęć złoto
+krasnal -9.79 -55.48 żelazo złoto srebro
+krasnal 75.58 -59.05 miedź ołów złoto rtęć
+krasnal 61.58 50.61 ołów żelazo srebro rtęć
+krasnal 88.05 90.22 miedź żelazo
+krasnal 93.25 96.08 żelazo miedź cynk srebro
+krasnal -70.67 23.59 srebro ołów
+krasnal -91.81 96.16 ołów złoto żelazo cynk rtęć
+krasnal 99.27 -72.36 cynk miedź rtęć złoto żelazo
+krasnal 29.15 10.84 żelazo miedź cynk srebro
+krasnal -61.46 -12.65 cynk złoto miedź
+krasnal -62.1 74.34 miedź żelazo
+krasnal 21.17 96.38 srebro złoto
+krasnal 43.94 -99.97 cynk miedź złoto srebro
+krasnal 9.18 68.02 ołów żelazo srebro rtęć
+krasnal -34.82 -29.88 rtęć miedź żelazo
+krasnal -79.67 78.67 rtęć srebro miedź
+krasnal -47.89 58.17 miedź cynk rtęć
+krasnal 54.13 -90.68 srebro żelazo
+krasnal 3.39 -75.48 rtęć żelazo
+krasnal -50.11 55.73 żelazo cynk ołów złoto
+krasnal 65.63 -21.6 cynk rtęć
+krasnal -38.55 -48.02 rtęć miedź ołów
+krasnal 57.51 4.76 rtęć ołów żelazo srebro
+krasnal -30.34 46.93 srebro żelazo miedź ołów
+krasnal -74.36 -50.22 cynk złoto srebro miedź
+krasnal -12.2 -0.68 srebro ołów miedź żelazo
+krasnal 11.07 46.76 ołów cynk złoto
+krasnal -15.4 7.12 żelazo cynk srebro
+krasnal -40.63 -2.2 rtęć miedź żelazo
+krasnal 22.46 -14.97 żelazo złoto miedź
+krasnal 31.99 57.09 rtęć srebro ołów żelazo
+krasnal 56.43 -87.34 żelazo cynk
+krasnal -30.15 68.45 rtęć cynk
+krasnal -78.73 -5.06 miedź cynk ołów złoto rtęć
+krasnal 19.13 -54.33 srebro rtęć złoto
+krasnal -65.88 -52.41 miedź srebro
+krasnal -27.93 19.63 cynk złoto żelazo ołów
+krasnal 43.0 60.27 żelazo ołów złoto
+krasnal 37.02 67.72 żelazo ołów srebro miedź cynk
+krasnal 41.82 -95.6 złoto cynk srebro
+krasnal -47.27 -35.79 srebro rtęć cynk żelazo miedź
+krasnal 25.72 -5.07 rtęć miedź
+krasnal -95.13 -32.6 żelazo ołów cynk srebro złoto
+krasnal -48.49 -22.31 złoto 
+krasnal 68.55 -84.03 rtęć żelazo srebro cynk
+krasnal 31.78 -39.96 złoto miedź
+krasnal -74.96 17.83 ołów rtęć miedź
+krasnal 3.43 73.75 żelazo cynk
+krasnal 64.92 92.82 srebro miedź złoto rtęć
+krasnal -67.0 37.25 cynk miedź srebro złoto żelazo
+krasnal -0.9 -68.92 ołów cynk
+krasnal -10.51 16.59 srebro 
+krasnal 24.81 -57.73 złoto rtęć
+krasnal -1.23 -95.04 rtęć żelazo
+krasnal 18.44 8.59 srebro cynk miedź ołów rtęć
+krasnal -3.67 -78.43 miedź żelazo
+krasnal -24.56 67.5 srebro żelazo
+krasnal 73.7 -66.18 miedź srebro
+krasnal 87.99 66.49 żelazo miedź cynk ołów rtęć
+krasnal 76.67 73.83 ołów rtęć żelazo srebro
+krasnal 57.24 0.09 złoto miedź rtęć
+krasnal 7.86 79.79 złoto miedź srebro ołów
+krasnal 56.0 -67.57 ołów złoto
+krasnal 49.79 91.71 ołów rtęć żelazo złoto
+krasnal 51.21 39.27 ołów żelazo
+krasnal 19.48 -44.14 rtęć miedź
+krasnal -29.34 76.5 złoto żelazo miedź cynk
+krasnal 66.85 -11.72 złoto 
+krasnal 73.12 -47.23 miedź żelazo cynk
+krasnal 68.87 32.75 srebro miedź złoto żelazo
+krasnal 27.61 -82.29 złoto rtęć
+krasnal 1.0 90.48 ołów rtęć
+krasnal 33.79 98.79 miedź cynk srebro żelazo
+krasnal -75.09 99.06 cynk złoto
+krasnal -69.99 -45.16 cynk miedź żelazo rtęć
+krasnal -82.56 30.54 rtęć miedź cynk srebro
+krasnal 61.95 92.36 rtęć żelazo ołów
+krasnal 24.13 -26.01 złoto srebro cynk miedź
+krasnal 7.59 -65.29 złoto miedź żelazo
+krasnal 70.87 -69.55 ołów cynk miedź rtęć złoto
+krasnal 62.23 -51.75 rtęć miedź żelazo ołów
+krasnal 14.94 -18.61 złoto cynk żelazo
+krasnal 34.92 53.44 srebro ołów złoto
+krasnal -86.84 -14.23 żelazo srebro złoto
+krasnal -65.84 99.12 miedź żelazo
+krasnal -98.49 -91.69 cynk 
+krasnal 32.27 96.32 miedź srebro żelazo cynk
+krasnal -95.19 -26.6 miedź złoto
+krasnal -0.96 36.13 żelazo rtęć
+krasnal 33.22 -40.82 miedź srebro 
+krasnal -0.28 -85.98 rtęć złoto
+krasnal -75.47 -82.14 ołów rtęć żelazo srebro
+krasnal 54.61 92.15 złoto
+krasnal 81.28 66.84 ołów żelazo
+krasnal -66.42 -14.69 miedź żelazo srebro rtęć cynk
+krasnal -17.02 -27.78 ołów cynk
+krasnal 4.7 -81.93 ołów miedź złoto cynk srebro
+krasnal -33.18 58.02 złoto
+krasnal 90.89 -89.04 cynk żelazo miedź
+krasnal -0.38 96.58 żelazo srebro miedź
+krasnal 20.0 77.14 srebro 
+krasnal 63.91 17.59 złoto
+krasnal -36.59 82.65 cynk rtęć srebro
+krasnal -19.06 -27.45 rtęć ołów żelazo
+krasnal -41.43 -81.05 ołów cynk rtęć żelazo miedź
+krasnal 74.41 3.68 srebro żelazo
+krasnal -92.38 -76.46 żelazo złoto
+krasnal 63.71 97.82 rtęć srebro
+krasnal -16.97 -99.14 miedź złoto
+krasnal 26.1 43.68 ołów srebro
+krasnal -75.31 -42.55 złoto srebro
+krasnal 47.11 19.24 miedź ołów żelazo cynk
+krasnal -49.43 26.34 cynk rtęć żelazo
+krasnal -88.2 38.77 cynk żelazo
+krasnal -45.95 -87.69 miedź ołów żelazo
+krasnal 8.17 98.62 żelazo srebro rtęć
+krasnal 56.18 98.11 rtęć żelazo ołów cynk
+krasnal 70.29 -83.59 srebro żelazo rtęć
+krasnal -81.39 34.36 miedź cynk ołów
+krasnal -13.4 81.2 miedź złoto srebro żelazo rtęć
+krasnal 57.55 16.82 miedź żelazo srebro złoto
+krasnal 77.22 -0.34 żelazo srebro
+krasnal 26.27 -0.35 srebro rtęć cynk miedź ołów
+krasnal -92.63 91.38 złoto
+krasnal 59.75 -21.68 ołów rtęć srebro cynk
+krasnal -51.03 78.2 złoto srebro
+krasnal 12.53 55.67 rtęć cynk srebro żelazo
+krasnal -17.19 43.75 miedź srebro ołów cynk
+krasnal -28.63 86.87 złoto
+krasnal -86.96 -40.44 cynk srebro miedź
+krasnal -50.99 -62.31 miedź 
+krasnal -34.56 -75.24 rtęć złoto
+krasnal 7.73 60.83 srebro rtęć żelazo złoto
+krasnal -77.04 79.82 srebro cynk złoto
+krasnal -88.09 87.72 rtęć złoto żelazo
+krasnal -61.67 -56.94 srebro żelazo cynk
+krasnal 31.07 -58.0 srebro rtęć ołów
+krasnal 17.17 -0.87 ołów złoto
+krasnal 91.41 -42.18 miedź cynk srebro
+krasnal 10.49 69.33 miedź cynk rtęć złoto ołów
+krasnal 43.55 -49.39 ołów złoto cynk srebro
+krasnal 58.55 47.99 cynk złoto żelazo srebro miedź
+krasnal 6.6 61.73 miedź rtęć złoto ołów srebro
+krasnal -51.41 13.83 rtęć miedź złoto ołów
+krasnal 1.18 -95.56 złoto rtęć srebro
+krasnal -83.77 1.61 miedź złoto żelazo
+krasnal 19.42 0.53 miedź cynk 
+krasnal 93.92 -37.1 srebro cynk złoto
+krasnal -78.72 92.43 srebro
+krasnal -61.16 33.37 złoto 
+krasnal -83.09 -83.09 srebro złoto
+krasnal -95.36 -79.67 ołów rtęć cynk
+krasnal 45.47 34.52 miedź rtęć
+krasnal -99.37 -47.47 żelazo cynk złoto
+krasnal -99.04 -50.7 cynk 
+krasnal 9.95 -52.84 złoto
+krasnal -89.28 24.75 żelazo złoto
+krasnal 21.16 -83.5 miedź ołów srebro cynk
+krasnal 7.19 64.82 żelazo złoto srebro miedź rtęć
+krasnal -94.26 26.15 ołów cynk
+krasnal -68.28 19.42 miedź złoto żelazo
+krasnal 17.79 -74.69 żelazo 
+krasnal 5.34 -99.36 cynk miedź
+krasnal 68.41 82.95 cynk srebro złoto miedź rtęć
+krasnal 39.93 -92.65 cynk żelazo złoto
+krasnal 28.63 6.39 złoto
+krasnal -71.18 -10.9 ołów miedź rtęć złoto
+krasnal 61.14 -90.82 miedź ołów rtęć
+krasnal -95.13 -9.85 złoto
+krasnal 50.29 63.9 złoto cynk
+krasnal 95.06 59.01 miedź złoto ołów cynk
+krasnal -21.5 -30.2 żelazo srebro złoto rtęć
+krasnal -11.29 -94.29 cynk żelazo rtęć złoto
+krasnal 45.23 -57.97 srebro miedź rtęć
+krasnal 69.81 -6.51 rtęć żelazo miedź cynk
+krasnal -77.45 7.77 ołów srebro złoto
+krasnal 30.28 -13.45 cynk ołów żelazo miedź
+krasnal -98.02 -14.84 złoto 
+krasnal -52.74 6.87 miedź żelazo ołów
+krasnal -10.59 -46.58 złoto 
+krasnal -28.39 -3.92 żelazo miedź
+krasnal -9.9 46.06 srebro 
+krasnal -18.31 34.94 miedź srebro żelazo cynk rtęć
+krasnal -98.59 61.26 złoto
+krasnal 12.36 -33.82 miedź rtęć ołów
+krasnal 94.95 -59.49 miedź srebro złoto rtęć
+krasnal -64.67 42.69 srebro żelazo
+krasnal 7.74 24.29 srebro rtęć ołów
+krasnal -27.13 90.6 rtęć 
+kopalnia srebro 11 65.86 -31.61
+kopalnia żelazo 3 -68.01 -79.54
+kopalnia rtęć 5 31.34 77.6
+kopalnia rtęć 21 89.39 -96.33
+kopalnia złoto 17 -16.5 6.18
+kopalnia rtęć 1 -41.16 -23.04
+kopalnia srebro 39 19.79 90.51
+kopalnia złoto 2 -16.59 -21.99
+kopalnia miedź 4 93.07 19.23
+kopalnia żelazo 20 -33.79 -24.16
+kopalnia ołów 30 -22.43 49.05
+kopalnia żelazo 9 84.94 -94.06
+kopalnia rtęć 3 -13.85 77.58
+kopalnia żelazo 19 -3.88 32.39
+kopalnia ołów 1 74.13 43.64
+kopalnia rtęć 26 87.75 -11.75
+kopalnia ołów 64 52.07 -52.84
+kopalnia rtęć 46 4.56 -33.82
+kopalnia żelazo 4 99.99 13.64
+kopalnia żelazo 6 -98.92 -47.84
+kopalnia ołów 3 50.05 -98.22
+kopalnia cynk 29 0.85 -33.98
+kopalnia żelazo 9 -19.4 -21.57
+kopalnia ołów 50 32.93 -63.58
+kopalnia złoto 1 85.89 -97.9
+kopalnia cynk 13 36.6 -49.49
+kopalnia srebro 12 73.17 89.75
+kopalnia miedź 37 -89.58 84.67
+kopalnia rtęć 6 82.88 -48.0
+kopalnia miedź 6 -33.64 -57.75
+kopalnia rtęć 23 -52.3 62.15
+kopalnia ołów 5 92.57 -5.99
+kopalnia miedź 17 -58.83 -45.44
+kopalnia miedź 1 -53.8 37.16
+kopalnia żelazo 2 64.95 -79.59
+kopalnia złoto 1 -90.39 36.54
+kopalnia cynk 28 -7.82 -70.06
+kopalnia żelazo 14 -77.12 82.3
+kopalnia rtęć 12 -33.45 -66.0
+kopalnia srebro 10 -2.67 49.02
+glos 50 48 41 1 50 8 19 30 12 11 11 44 46 9 12 49 7 6 20 24 17 4 23 4 34 20 40 34 21 49 13 3 37 37 8 42 14 27 32 17 39 31 29 26 28 28 29 3 7 46 6 29 36 49 26 16 44 34 35 33 34 14 6 29 33 31 15 31 8 18

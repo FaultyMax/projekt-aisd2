@@ -4,13 +4,16 @@ from collections import deque
 
 
 class MaxFlow:
-    ''' Algorytm Edmondsa-Karpa dla ... '''
+    '''Rozwiązuje podproblem 1: optymalny przydział krasnoludów do kopalni. 
+
+    Używa algorytmu Edmondsa-Karpa do szukania ścieżki.
+    '''
 
     def __init__(self, graph: DwarvenGraph):
         self.graph = graph
 
     def __bfs_search(self, source, sink) -> dict | None:
-        ''' LATER '''
+        '''Implementacja algorytmu przeszukiwania wszerz.'''
 
         queue = deque([source])
         visited = {source}
@@ -31,7 +34,10 @@ class MaxFlow:
         return None
 
     def edmonds_karp(self, source: str, sink: str) -> int:
-        ''' I know documentation is important but give me a break '''
+        '''Szuka przepływu w sieci przy użyciu algorytmu Edmondsa-Karpa. 
+
+        Czyli algorytm Forda-Fulkersona który szuka BFSem.
+        '''
 
         max_flow = 0
 
@@ -60,7 +66,7 @@ class MaxFlow:
         return max_flow
 
     def get_assignments(self, source, sink):
-        ''' DOCS WILL BE HERE SOON I SWEAR'''
+        '''Zwraca przydział krasnoludów przy odpowiednich miejscach, tych którzy miejsca nie mają oraz kopalnie z wolnymi miejscami.'''
 
         assigned = {}
         unassigned = []

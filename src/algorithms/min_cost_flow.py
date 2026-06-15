@@ -1,4 +1,4 @@
-# min_cost_flow.py
+
 from collections import defaultdict, deque
 from math import inf, dist
 from src.domain.dwarf import Dwarf
@@ -109,7 +109,7 @@ class MinCostFlow:
         '''Szuka najtańszej ścieżki augmentującej od source do sink.
 
         Returns:
-            (ancestor, koszt_ścieżki) lub (None, inf) jeśli brak ścieżki
+            (ancestor, koszt_ścieżki) lub (None, inf) jeśli brak ścieżki)
         '''
         dist_to = defaultdict(lambda: inf)
         in_queue = defaultdict(bool)

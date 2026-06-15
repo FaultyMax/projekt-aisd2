@@ -264,7 +264,7 @@ def main():
     #  generate_only_dwarves(100, 6, 1, 6, "krasnale", fixed_pool=["cynk", "magnez", "tytan", "mithril", "miedź", "żelazo"])
     #  generate_only_mines()
     generate_basic_data(
-        10, (1, 4), 5, tuple(MINERALS[:6]), 15, (-10, 10), (-10, 10), 40, (1, 20), True, None
+        500, (2, 5), 40, tuple(MINERALS[:7]), 600, (-100, 100), (-100, 100), 70, (1, 50), True, "test2"
     )
 
 
