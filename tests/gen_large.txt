@@ -1,0 +1,241 @@
+krasnal -89.43 -21.94 kobalt żelazo cyna
+krasnal 67.1 19.45 cynk
+krasnal 57.5 43.95 srebro miedź
+krasnal -26.03 82.43 ołów
+krasnal -71.53 1.05 złoto mithril cynk ołów
+krasnal 27.39 -74.66 srebro żelazo cynk
+krasnal -1.71 57.3 nikiel tytan ołów mithril
+krasnal -23.12 -70.6 nikiel żelazo
+krasnal 12.81 -73.61 miedź kobalt rtęć
+krasnal -27.67 -86.14 miedź ołów żelazo nikiel
+krasnal 30.52 13.17 cynk
+krasnal -50.44 -86.59 żelazo rtęć
+krasnal 89.75 90.26 ołów kobalt żelazo tytan
+krasnal -30.05 98.96 rtęć srebro cyna ołów
+krasnal 56.43 42.03 tytan
+krasnal -16.96 -91.43 ołów cyna mithril tytan
+krasnal -26.05 -44.85 żelazo
+krasnal -39.86 -8.33 nikiel magnez srebro tytan
+krasnal -89.27 29.13 złoto nikiel żelazo
+krasnal -9.11 74.38 miedź magnez cyna
+krasnal -52.39 11.91 miedź
+krasnal 17.58 -43.5 srebro złoto żelazo
+krasnal -43.42 -90.94 tytan kobalt srebro rtęć
+krasnal 7.56 37.25 cyna tytan żelazo
+krasnal -41.06 57.31 tytan żelazo złoto
+krasnal -17.98 -37.62 mithril
+krasnal -85.46 16.0 cyna magnez
+krasnal -71.84 44.31 srebro ołów
+krasnal 16.59 -16.87 srebro rtęć
+krasnal -25.63 97.06 cyna
+krasnal 13.12 48.0 srebro cynk
+krasnal -71.36 -36.04 kobalt magnez ołów nikiel
+krasnal -94.64 91.69 kobalt cynk
+krasnal -84.98 -96.14 miedź magnez nikiel
+krasnal 98.18 63.01 tytan srebro ołów
+krasnal 21.18 -53.62 złoto
+krasnal -46.93 -61.98 tytan miedź nikiel
+krasnal 56.14 34.39 nikiel miedź
+krasnal 3.32 53.11 tytan nikiel
+krasnal -59.03 -2.44 mithril rtęć srebro
+krasnal 94.73 -87.62 cyna rtęć mithril złoto
+krasnal -13.18 -44.26 mithril kobalt ołów
+krasnal -13.46 67.94 magnez cynk miedź żelazo
+krasnal -21.51 -91.81 cyna cynk
+krasnal -63.34 -88.03 złoto cynk ołów
+krasnal -80.77 25.56 złoto nikiel
+krasnal 29.51 -32.43 magnez kobalt mithril
+krasnal 99.45 -93.25 rtęć ołów cynk tytan
+krasnal -25.73 64.79 rtęć miedź żelazo kobalt
+krasnal 50.8 -5.24 ołów
+krasnal -18.03 15.52 cyna srebro kobalt tytan
+krasnal -81.52 22.56 magnez
+krasnal 97.11 -33.78 kobalt
+krasnal -38.42 -73.12 magnez tytan cynk
+krasnal -47.56 -44.03 złoto srebro żelazo
+krasnal -68.55 -78.27 cynk nikiel cyna złoto
+krasnal -70.59 -22.47 kobalt
+krasnal 51.11 8.3 tytan magnez rtęć kobalt
+krasnal -26.3 69.74 żelazo cyna kobalt
+krasnal 74.01 -21.52 kobalt
+krasnal -8.86 28.23 mithril żelazo nikiel tytan
+krasnal 59.51 -26.59 cyna mithril rtęć
+krasnal -93.3 -56.61 mithril złoto
+krasnal -67.3 -60.57 magnez kobalt ołów nikiel
+krasnal -23.34 -29.07 miedź nikiel srebro
+krasnal 81.93 39.57 złoto miedź tytan
+krasnal 91.69 -79.14 miedź mithril złoto kobalt
+krasnal 22.39 45.97 złoto ołów
+krasnal 91.77 31.49 ołów
+krasnal 91.38 -57.55 tytan magnez żelazo
+krasnal 92.23 -13.61 tytan
+krasnal -17.73 -11.67 cynk rtęć żelazo
+krasnal -52.5 98.58 miedź żelazo nikiel
+krasnal -25.42 89.43 miedź
+krasnal -66.76 95.21 złoto
+krasnal 41.2 16.3 rtęć
+krasnal 28.06 -85.49 kobalt
+krasnal -97.61 64.56 złoto srebro nikiel żelazo
+krasnal -71.75 73.94 złoto ołów tytan miedź
+krasnal 38.12 57.18 cynk
+krasnal -28.51 -57.46 nikiel rtęć złoto mithril
+krasnal 17.47 33.17 cyna
+krasnal -3.17 77.17 miedź srebro
+krasnal 5.49 -45.28 kobalt tytan srebro
+krasnal -9.45 24.85 miedź kobalt
+krasnal 3.96 54.01 tytan kobalt rtęć żelazo
+krasnal 21.93 16.2 ołów
+krasnal -35.95 74.03 złoto
+krasnal 33.76 87.74 miedź nikiel srebro
+krasnal -61.45 -35.45 miedź magnez złoto mithril
+krasnal -91.16 -73.16 ołów
+krasnal -31.69 68.26 miedź
+krasnal -22.51 -22.17 mithril żelazo rtęć kobalt
+krasnal -47.53 -69.31 rtęć
+krasnal 6.48 -60.28 cyna tytan
+krasnal 26.54 99.05 kobalt srebro rtęć
+krasnal -99.12 -78.2 miedź srebro
+krasnal 31.8 27.27 kobalt żelazo rtęć złoto
+krasnal -68.73 65.81 magnez cyna złoto
+krasnal 59.36 -34.69 magnez
+krasnal 73.25 85.75 cyna żelazo rtęć
+krasnal 61.96 23.63 srebro
+krasnal -0.24 84.0 cyna żelazo
+krasnal 93.61 77.08 magnez miedź nikiel
+krasnal -84.94 28.13 srebro tytan złoto mithril
+krasnal 2.11 32.66 złoto magnez cynk kobalt
+krasnal -53.94 48.34 cyna
+krasnal 9.03 32.59 miedź
+krasnal 58.84 71.61 cynk złoto
+krasnal 9.77 0.87 ołów złoto srebro
+krasnal 92.04 33.89 rtęć żelazo cyna ołów
+krasnal 99.94 -31.0 żelazo cyna kobalt
+krasnal 56.52 76.56 miedź
+krasnal 69.06 74.54 rtęć tytan srebro żelazo
+krasnal 23.68 -32.24 magnez tytan złoto
+krasnal -14.1 -97.65 żelazo nikiel
+krasnal 2.73 23.54 ołów
+krasnal 31.36 -70.06 nikiel ołów kobalt mithril
+krasnal -73.2 34.91 ołów
+krasnal 29.56 98.89 żelazo ołów
+krasnal -25.66 -45.91 rtęć żelazo miedź nikiel
+krasnal -40.11 97.44 srebro
+krasnal 86.68 -36.19 cyna rtęć kobalt magnez
+krasnal 13.0 76.66 miedź
+krasnal 12.8 74.15 magnez
+krasnal 67.0 77.51 rtęć
+krasnal 85.4 50.63 nikiel
+krasnal 63.69 64.53 cyna nikiel
+krasnal 14.8 -47.08 srebro mithril
+krasnal 98.08 52.06 cyna rtęć
+krasnal 56.64 -14.31 ołów magnez mithril tytan
+krasnal 79.4 -21.05 mithril
+krasnal -77.24 54.49 rtęć magnez miedź
+krasnal 17.02 41.77 ołów
+krasnal -13.49 -8.42 cynk
+krasnal -39.52 -42.68 kobalt ołów tytan cynk
+krasnal -38.34 -25.79 magnez miedź cyna
+krasnal -43.77 84.3 rtęć cyna magnez
+krasnal 60.51 -46.45 cynk ołów
+krasnal -12.06 -64.75 żelazo miedź srebro mithril
+krasnal -19.99 72.71 żelazo cynk magnez cyna
+krasnal -41.39 95.25 złoto srebro
+krasnal 16.48 12.91 nikiel żelazo
+krasnal 81.48 -23.13 mithril tytan srebro rtęć
+krasnal 64.43 -43.46 tytan
+krasnal -94.99 98.6 miedź
+krasnal 51.55 12.24 kobalt cyna magnez
+krasnal -53.65 63.88 złoto rtęć
+krasnal 36.88 -90.19 magnez srebro ołów mithril
+krasnal 49.81 -94.86 cynk
+krasnal 60.71 55.63 magnez
+krasnal 17.49 -88.98 mithril
+krasnal 10.47 -1.71 cynk złoto żelazo
+krasnal -45.52 82.75 złoto
+krasnal 6.23 -85.9 cynk złoto
+krasnal -51.5 -27.72 tytan cynk mithril kobalt
+krasnal -30.72 -6.41 magnez ołów
+krasnal -68.19 -13.78 ołów cynk złoto nikiel
+krasnal 54.19 -32.47 nikiel żelazo złoto
+krasnal 2.59 -89.12 rtęć miedź nikiel
+krasnal -70.46 -7.77 nikiel złoto
+krasnal -55.27 25.13 nikiel kobalt magnez rtęć
+krasnal -29.13 69.7 miedź
+krasnal 59.62 25.95 srebro
+krasnal -11.33 -82.41 cynk tytan magnez
+krasnal -67.64 30.19 nikiel
+krasnal -56.23 -10.28 żelazo
+krasnal 1.36 48.28 nikiel mithril ołów
+krasnal 8.22 -43.69 rtęć
+krasnal -92.02 -21.89 mithril złoto magnez
+krasnal 67.66 97.16 kobalt cynk nikiel
+krasnal -68.18 -48.21 żelazo tytan ołów
+krasnal 48.47 25.97 mithril
+krasnal 32.32 81.06 magnez srebro rtęć złoto
+krasnal 53.1 -70.94 miedź magnez
+krasnal -7.27 -99.69 kobalt cynk tytan rtęć
+krasnal -65.19 45.03 mithril magnez ołów rtęć
+krasnal -17.8 -20.14 srebro
+krasnal -85.1 -90.73 magnez miedź
+krasnal -29.43 -12.24 kobalt nikiel
+krasnal -42.47 -46.11 srebro kobalt cyna
+krasnal -29.59 -43.01 tytan rtęć miedź cyna
+krasnal 65.73 41.16 złoto żelazo nikiel
+krasnal -50.72 24.6 tytan ołów
+krasnal 10.96 -86.49 tytan
+krasnal 87.71 17.89 cynk tytan
+krasnal 18.45 85.61 żelazo
+krasnal -60.75 48.35 cyna
+krasnal 58.71 98.89 magnez mithril
+krasnal -83.52 -3.06 cynk
+krasnal 32.67 85.63 nikiel mithril kobalt
+krasnal 51.02 99.83 nikiel żelazo złoto
+krasnal -35.86 1.3 mithril srebro ołów
+krasnal -99.23 69.33 cyna
+krasnal 95.15 11.12 cynk ołów magnez
+krasnal 84.04 45.44 cyna magnez mithril srebro
+krasnal -70.83 3.52 ołów cyna cynk nikiel
+krasnal 86.95 77.3 cyna mithril
+krasnal 33.75 -58.09 żelazo rtęć kobalt mithril
+krasnal -86.07 4.97 złoto
+kopalnia miedź 4 93.36 -39.44
+kopalnia cyna 4 -41.86 19.2
+kopalnia nikiel 3 -83.15 -2.83
+kopalnia mithril 6 19.69 33.52
+kopalnia żelazo 9 81.27 82.68
+kopalnia kobalt 1 94.44 45.44
+kopalnia ołów 19 -98.15 86.3
+kopalnia nikiel 5 -81.0 50.99
+kopalnia ołów 16 -18.95 -84.43
+kopalnia ołów 3 15.57 43.27
+kopalnia kobalt 2 -49.37 99.77
+kopalnia rtęć 14 72.92 70.32
+kopalnia złoto 6 15.8 -97.33
+kopalnia mithril 2 80.81 -28.4
+kopalnia ołów 1 50.23 -31.03
+kopalnia mithril 9 11.84 -96.81
+kopalnia rtęć 5 -86.84 5.29
+kopalnia kobalt 1 -43.33 18.02
+kopalnia mithril 4 -76.69 -68.27
+kopalnia miedź 4 -71.08 -50.8
+kopalnia żelazo 8 50.49 -88.98
+kopalnia mithril 3 77.92 94.0
+kopalnia nikiel 2 76.73 -25.62
+kopalnia złoto 31 39.55 -98.16
+kopalnia srebro 3 93.32 -49.81
+kopalnia kobalt 13 -47.04 -33.53
+kopalnia złoto 4 -13.09 -28.63
+kopalnia złoto 4 16.02 -62.86
+kopalnia magnez 15 57.07 -25.83
+kopalnia srebro 3 -54.91 -17.43
+kopalnia mithril 1 52.03 -25.01
+kopalnia nikiel 1 78.9 19.57
+kopalnia cynk 8 -94.14 -34.87
+kopalnia cyna 4 -73.37 70.2
+kopalnia cynk 2 -88.21 40.97
+kopalnia srebro 6 30.3 -38.56
+kopalnia miedź 2 -86.45 4.37
+kopalnia srebro 17 8.64 41.56
+kopalnia kobalt 18 -37.17 -38.46
+kopalnia żelazo 37 -54.83 -61.74
+glos 100 11 100 47 60 13 15 51 4 41 47 4 66 14 90 95 81 88 92 91 75 64 56 2 96 70 44 51 42 10 19 55 87 87 75 39 43 61 9 97 100 21 9 80 53 96 21 26 54 73 90 44 94 3 41 85 30 33 60 64 59 85 72 83 63 38 35 53 91 73 40 14 60 85 60 23 20 8 75 33 24 61 65 16 32 23 21 76 27 90 1 33 14 1 32 72 2 97 27 54 5 48 50 10 34 14 10 94 20 88 46 9 63 98 32 94 9 50 36 4 35 71 67 7 91 53 85 34 68 9 28 98 99 35 78 29 91 78 45 82 96 88 94 46 46 57 94 100 21 11 63 39 100 11 15 10 32 59 58 81 58 71 12 63 66 5 23 84 20 74 66 51 4 65 72 9 27 91 94 47 10 51 8 72 74 63 45 38 68 34 61 98 16 53 31 67 15 73 91 88

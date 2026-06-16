@@ -1,16 +1,16 @@
 krasnal 0.37 -2.37 miedź ołów rtęć złoto
 krasnal -3.18 -1.18 srebro ołów żelazo
-krasnal 1.76 5.81 złoto
-krasnal -6.04 0.84 złoto miedź
-krasnal -7.84 -5.23 złoto
+krasnal 1.76 5.81 złoto miedź srebro ołów
+krasnal -6.04 0.84 rtęć złoto miedź
+krasnal -7.84 -5.23 miedź rtęć srebro złoto
 krasnal 2.35 9.95 ołów srebro miedź
-krasnal -1.68 -6.8 złoto
-krasnal 9.5 -7.91 złoto
-krasnal -1.06 9.04 złoto
+krasnal -1.68 -6.8 rtęć ołów złoto
+krasnal 9.5 -7.91 ołów rtęć złoto
+krasnal -1.06 9.04 miedź rtęć złoto ołów
 krasnal 3.29 8.7 żelazo miedź srebro
 kopalnia srebro 4 -9.48 6.3
 kopalnia ołów 1 8.97 5.02
-kopalnia złoto 2 5.32 -9.88
-kopalnia miedź 7 7.65 -0.32
+kopalnia złoto 4 5.32 -9.88
+kopalnia miedź 4 7.65 -0.32
 kopalnia złoto 2 6.64 -5.15
 glos 3 7 2 8 12 12 15 12 12 9 11 9 16 2 11 8 8 10 8 4 5 19 2 16 8 15 8 3 12 13 13 19 8 3 4 9 5 5 2 19

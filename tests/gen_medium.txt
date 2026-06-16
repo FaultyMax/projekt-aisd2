@@ -1,0 +1,66 @@
+krasnal -41.25 -33.73 żelazo złoto ołów nikiel
+krasnal -13.87 -49.67 złoto cynk miedź rtęć
+krasnal -27.43 -20.82 cynk miedź rtęć
+krasnal -4.21 -49.9 rtęć
+krasnal 41.88 12.57 rtęć złoto miedź żelazo
+krasnal -13.96 4.42 rtęć nikiel
+krasnal 46.26 -36.01 cynk nikiel srebro
+krasnal 6.72 -10.11 złoto nikiel
+krasnal 45.54 -15.73 srebro złoto cynk
+krasnal 49.48 2.95 złoto nikiel
+krasnal 8.36 13.66 nikiel żelazo srebro
+krasnal 40.36 33.95 srebro nikiel złoto żelazo
+krasnal -25.44 19.93 ołów srebro nikiel
+krasnal 23.41 -37.15 złoto
+krasnal -21.27 1.28 nikiel srebro cynk rtęć
+krasnal 12.45 -35.95 nikiel cynk złoto
+krasnal -16.25 -13.13 srebro ołów cynk nikiel
+krasnal -25.63 0.66 nikiel ołów srebro
+krasnal -10.46 -13.45 złoto nikiel ołów
+krasnal -4.02 -16.98 rtęć żelazo srebro cynk
+krasnal -16.12 23.61 rtęć
+krasnal -42.45 10.82 żelazo
+krasnal 44.99 -33.05 miedź srebro
+krasnal 39.07 -24.18 rtęć miedź cynk
+krasnal 10.49 -16.3 nikiel
+krasnal 15.2 -46.76 rtęć ołów złoto
+krasnal 3.38 32.81 ołów żelazo miedź
+krasnal -25.84 -16.97 miedź
+krasnal 24.63 -11.91 ołów miedź
+krasnal 45.32 1.37 żelazo nikiel srebro
+krasnal -39.58 28.17 ołów rtęć
+krasnal -42.67 -37.93 złoto ołów nikiel
+krasnal -11.18 -5.74 ołów miedź nikiel złoto
+krasnal 44.06 -10.19 rtęć złoto ołów srebro
+krasnal 14.63 -17.61 srebro złoto
+krasnal 32.21 -24.8 srebro
+krasnal 36.33 -12.04 ołów
+krasnal 19.14 19.59 rtęć
+krasnal -10.78 -48.14 ołów złoto cynk srebro
+krasnal 36.46 -1.91 ołów rtęć złoto
+krasnal 34.96 28.36 złoto żelazo miedź ołów
+krasnal 26.45 -22.4 cynk ołów miedź
+krasnal 4.65 40.77 nikiel srebro
+krasnal -0.69 -27.37 rtęć srebro złoto cynk
+krasnal -13.28 41.36 złoto cynk
+krasnal -39.37 -23.26 rtęć złoto srebro żelazo
+krasnal 19.0 -6.66 srebro cynk złoto
+krasnal 38.76 -37.36 nikiel rtęć
+krasnal 47.15 45.11 miedź nikiel rtęć srebro
+krasnal -41.93 -34.27 nikiel miedź srebro
+kopalnia złoto 2 -23.3 -28.92
+kopalnia rtęć 7 21.72 -37.63
+kopalnia żelazo 4 -41.63 45.5
+kopalnia nikiel 2 -27.74 9.45
+kopalnia miedź 6 38.22 47.63
+kopalnia złoto 4 -14.35 -49.07
+kopalnia żelazo 6 31.8 -11.76
+kopalnia srebro 1 -7.4 27.09
+kopalnia nikiel 6 14.45 -31.19
+kopalnia żelazo 1 35.15 -27.95
+kopalnia miedź 12 -45.87 37.05
+kopalnia rtęć 23 -21.7 48.43
+kopalnia miedź 2 -41.42 22.08
+kopalnia żelazo 1 -27.82 13.47
+kopalnia miedź 3 -32.95 -24.64
+glos 10 36 17 46 3 12 9 36 33 23 30 16 9 33 19 28 41 5 10 26 36 6 24 33 1 43 15 49 27 4 15 21 42 26 15 29 40 50 50 29 46 2 17 28 11 8 41 9 11 24 24 42 20 32 26 21 28 4 33 10 14 33 7 39 31 27 26 5 2 27 48 11 39 7 1 4 19 23 33 40
