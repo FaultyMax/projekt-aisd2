@@ -70,6 +70,8 @@ class SegmentTree:
         return self.__louder(left_result, right_result)
 
     def query(self, l: int, r: int) -> int:
+        '''Znajduje indeks najgłośniejszego głosu w zadanym przedziale.'''
+
         if l > r:
             raise ValueError(f"Niepoprawny przedział: l={l} > r={r}.")
 
@@ -81,8 +83,8 @@ class SegmentTree:
 
         return self.__query(1, 0, self.__n - 1, l, r)
 
-    def loudest_voice(self, l: int, r: int) -> int:
-        return self.__voices[self.query(l, r)]
+    def loudest_voice(self, q: tuple[int, int]) -> int:
+        return self.__voices[self.query(q[0], q[1])]
 
     def __len__(self) -> int:
         return self.__n

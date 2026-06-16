@@ -2,12 +2,13 @@ import matplotlib.pyplot as plt
 from matplotlib.widgets import Button
 import matplotlib.animation as animation
 
+
 class visualize_convex_hull:
     def __init__(self, hull_obj):
         self.hull_obj = hull_obj
         self.history = hull_obj.history
         self.step = 0
-        self.anim = None # Przechowuje obiekt animacji
+        self.anim = None  # Przechowuje obiekt animacji
         
         self.fig, self.ax = plt.subplots(figsize=(8, 6))
         plt.subplots_adjust(bottom=0.2)

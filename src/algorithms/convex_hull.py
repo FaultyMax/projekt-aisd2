@@ -5,6 +5,7 @@ from math import atan2
 
 class ConvexHull:
     '''Oblicza otoczkę wypukłą zbioru kopalni algorytmem Grahama.
+    
         Attribiutes:
         __mines(list[mine])- przechowuje kopalnie
         __hull (list[mine])- przechowuje punkty w kolejnosci otoczki
@@ -12,7 +13,7 @@ class ConvexHull:
 
     def __init__(self, mines: list[Mine]):
         self.__mines = mines
-        self.__history = [] # Będzie przechowywać stan stosu w każdym kroku
+        self.__history = []  # Będzie przechowywać stan stosu w każdym kroku
         self.__hull = self.__compute_hull()
 
     @property
@@ -58,7 +59,7 @@ class ConvexHull:
 
         # Graham
         stack = [pivot_mine, sorted_mines[0]]
-        self.__history.append(list(stack)) #stan początkowy
+        self.__history.append(list(stack))  # stan początkowy
 
         for i in range(1, len(sorted_mines)):
             while len(stack) > 1:
