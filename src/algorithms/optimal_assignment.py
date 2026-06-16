@@ -11,7 +11,7 @@ class OptimalAssignment:
             minimalny koszt dla tego przepływu. Dzięki nieujemnym kosztom
             (dist >= 0) nie trzeba osobno wywoływać Edmonds-Karpa.
 
-    Faza 2: min-cost assignment dla krasnoludków bez przydziału (D_free)
+    Etap 2: min-cost assignment dla krasnoludków bez przydziału (D_free)
             do wolnych miejsc (K_free), bez ograniczenia na typ minerału.
 
     Attributes:

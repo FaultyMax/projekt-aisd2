@@ -4,7 +4,7 @@ from src.domain.dwarf import Dwarf
 
 def parse_data(path: str) -> tuple[list[Dwarf], list[Mine], list[int]]:
     '''
-    Przetwarza dane testowe w formacie generowanym przez generator.
+    Przetwarza dane testowe z pliku w formacie generowanym przez generator.
     
     Returns:
         tuple: (lista krasnali, lista kopalni, lista głosów)

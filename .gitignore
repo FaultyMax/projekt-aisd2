@@ -227,3 +227,5 @@ __marimo__/
 tests/.ignored/
 dokumentacja_techniczna.txt
 .ignored/
+results/
+tester.py

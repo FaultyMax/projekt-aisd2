@@ -1,29 +1,120 @@
 import os
+from datetime import datetime
 from nicegui import ui, app
 
 from src.domain.dwarf import Dwarf
 from src.domain.mine import Mine
 
+from src.algorithms.min_cost_flow import generate_dist_matrix
+from src.algorithms.optimal_assignment import OptimalAssignment
+
+from src.algorithms.huffman import compress_file, decompress_file
+
+#
+
 from src.application.parser import parse_data
 
-DEFAULT_DATA = """krasnal złoto 1 1
-                kopalnia złoto 1 0 0
-                glos 1 2 3"""
-
 TESTS_DIR = './tests'
+RESULTS = './results/' 
 
-# NOWOŚĆ: Twoje własne nazwy przycisków
-NAZWY_ALGORYTMOW = [
-    "Optymalny Przydział Krasnoludów",
-    "Patrol Księcia",
-    "Dekametrowcy",
-    "Wszystkie",
-    "Elektroniczne księgi"
-]
+os.makedirs(RESULTS, exist_ok=True)
 
 list_with_dwarves: list[Dwarf] = []
 list_with_mines: list[Mine] = []
 list_with_voices: list[int] = []
+
+
+def uruchom_przydział_with_huffman(pole_wynikowe, dwarves, mines, *args):
+    '''Uruchamia algorytmu MCMF i MaxFlow oraz zapisuje skompresowany wynik'''
+
+    if not dwarves or not mines:
+        pole_wynikowe.push('[INFO] Dane nie były załadowane. Nie uruchamiam algorytmu.')
+        return
+
+    pole_wynikowe.push('[START] Uruchamiam Algorytm SPFA, wynik z kompresją')
+
+    dist = generate_dist_matrix(dwarves, mines)
+
+    problemI_II = OptimalAssignment(list_with_dwarves, list_with_mines, dist)
+
+    assigned, total_cost, F_star = problemI_II.solve()
+
+    result_string = ' '.join(f"{dwarf.id}-{mine.id}" for dwarf, mine in assigned.items())
+
+    print(result_string)
+
+    # najpierw bez huffmana
+    name = f"results/przydzial_krasnoludow-{datetime.now().strftime("%Y%m%d_%H_%M_%S")}.txt"
+    with open(name, 'w', encoding='utf-8') as f:
+        f.write(f"{result_string}\n")
+        f.write(f"{total_cost}\n")
+        f.write(f"{F_star}\n")
+
+    # teraz tu huffman elegancko
+    compress_file(name, name)
+
+    pole_wynikowe.push(f'[SUCKES] Zapisano wynik do pliku {name}.')
+
+
+def uruchom_przydział_without_huffman(pole_wynikowe, dwarves, mines, *args):
+    '''Uruchamia algorytmu MCMF i MaxFlow oraz zapisuje wynik'''
+
+    if not dwarves or not mines:
+        pole_wynikowe.push('[INFO] Dane nie były załadowane. Nie uruchamiam algorytmu.')
+        return
+
+    pole_wynikowe.push('[START] Uruchamiam Algorytm SPFA, wynik bez kompresji')
+
+    dist = generate_dist_matrix(dwarves, mines)
+
+    problemI_II = OptimalAssignment(list_with_dwarves, list_with_mines, dist)
+
+    assigned, total_cost, F_star = problemI_II.solve()
+
+    result_string = ' '.join(f"{dwarf.id}-{mine.id}" for dwarf, mine in assigned.items())
+
+    print(result_string)
+
+    # i to tyle, no huffman
+    name = f"results/przydzial_krasnoludow-{datetime.now().strftime("%Y%m%d_%H_%M_%S")}.txt"
+    with open(name, 'w', encoding='utf-8') as f:
+        f.write(f"{result_string}\n")
+        f.write(f"{total_cost}\n")
+        f.write(f"{F_star}\n")
+
+    pole_wynikowe.push(f'[SUCKES] Zapisano wynik do pliku {name}.')
+
+
+def uruchom_patrol_with_huffman(pole_wynikowe):
+    pole_wynikowe.push('[START] Uruchamiam Programowanie Dynamiczne...')
+
+
+def uruchom_patrol_without_huffman(pole_wynikowe):
+    pole_wynikowe.push('[START] Uruchamiam Programowanie Dynamiczne...')
+
+
+def uruchom_dekametrowców_with_huffman(pole_wynikowe):
+    pole_wynikowe.push('[START] Uruchamiam Podział i Ograniczenia...')
+
+
+def uruchom_dekametrowców_without_huffman(pole_wynikowe):
+    pole_wynikowe.push('[START] Uruchamiam Podział i Ograniczenia...')
+
+
+def uruchom_wszystkie_with_huffman(pole_wynikowe):
+    pole_wynikowe.push('[START] Uruchamiam Podział i Ograniczenia...')
+
+
+def uruchom_wszystkie_without_huffman(pole_wynikowe):
+    pole_wynikowe.push('[START] Uruchamiam Podział i Ograniczenia...')
+
+
+ALGORYTMY = {
+    "Przydzielenie krasnoludków": (uruchom_przydział_without_huffman, uruchom_przydział_with_huffman),
+    "Patrol Księcia": (uruchom_patrol_without_huffman, uruchom_patrol_with_huffman),
+    "Dekametrowcy i atak na granicy": (uruchom_dekametrowców_without_huffman, uruchom_dekametrowców_with_huffman),
+    "Uruchom wszystkie algorytmy": (uruchom_wszystkie_without_huffman, uruchom_wszystkie_with_huffman),
+}
 
 
 def get_test_files():
@@ -62,6 +153,9 @@ def create_ui():
                 komponent_wyboru = None
 
             def wykonaj_wczytywanie():
+
+                global list_with_dwarves, list_with_mines, list_with_voices
+
                 if komponent_wyboru and komponent_wyboru.value:
                     pelna_sciezka = os.path.join(TESTS_DIR, komponent_wyboru.value)
                     try:
@@ -70,20 +164,34 @@ def create_ui():
                     except Exception as e:
                         pole_wynikowe.push(f'[BŁĄD] Nie udało się otworzyć pliku: {e}')
                 else:
-                    pole_wynikowe.push('[INFO] Brak plików. Wczytano domyślny zestaw danych:')
-                    for linia in DEFAULT_DATA.split('\n'):
-                        pole_wynikowe.push(f'  > {linia}')
+                    pole_wynikowe.push('[INFO] Brak plików. Wygeneruj pliki testowe z generatora!')
+
+            def wypisz_dane():
+
+                pole_wynikowe.push(f'Krasnoludy: \n{list_with_dwarves}\n')
+                pole_wynikowe.push(f'Kopalnie: \n{list_with_mines}\n')
+                pole_wynikowe.push(f'Głosy: \n{list_with_voices}\n')
 
             ui.button('Wczytaj dane', on_click=wykonaj_wczytywanie).classes('w-full bg-green-600 text-white mb-4')
+            ui.button('Wypisz dane', on_click=wypisz_dane).classes('w-full bg-green-600 text-white mb-4')
             
             ui.separator().classes('mb-4')
             
             # NOWOŚĆ: Pętla generująca przyciski o unikalnych nazwach
             ui.label('Algorytmy:').classes('text-sm text-gray-500 mb-1')
-            for nazwa in NAZWY_ALGORYTMOW:
+
+            tryb_switch = ui.switch('Elektroniczne Księgi').classes('mb-4 font-bold text-blue-700')
+
+            # Iterujemy po słowniku za pomocą .items()
+            for nazwa, (func_off, func_on) in ALGORYTMY.items():
                 ui.button(
                     nazwa, 
-                    on_click=lambda n=nazwa: pole_wynikowe.push(f'[ALGORYTM] Uruchomiono: {n}')
+                    # Jeśli tryb_switch.value jest True -> wywołaj func_on()
+                    # Jeśli jest False -> wywołaj func_off()
+                    on_click=lambda f_off=func_off, f_on=func_on: 
+                    f_on(pole_wynikowe, list_with_dwarves, list_with_mines, list_with_voices) 
+                    if tryb_switch.value 
+                    else f_off(pole_wynikowe, list_with_dwarves, list_with_mines, list_with_voices)
                 ).classes('w-full mb-2').props('outline color=primary')
 
         # PRAWA KOLUMNA
