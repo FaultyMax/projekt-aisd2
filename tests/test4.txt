@@ -5,3 +5,4 @@ krasnal 5 -2 miedź
 krasnal 4 4 złoto
 kopalnia złoto 2 6 6
 kopalnia miedź 3 -6 0
+atak (0-3) (1-10) (5-13)

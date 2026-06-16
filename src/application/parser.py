@@ -2,7 +2,7 @@ from src.domain.mine import Mine
 from src.domain.dwarf import Dwarf
 
 
-def parse_data(path: str) -> tuple[list[Dwarf], list[Mine], list[int]]:
+def parse_data(path: str) -> tuple[list[Dwarf], list[Mine], list[int], list[tuple[int, int]]]:
     '''
     Przetwarza dane testowe z pliku w formacie generowanym przez generator.
     
@@ -15,6 +15,7 @@ def parse_data(path: str) -> tuple[list[Dwarf], list[Mine], list[int]]:
         list_with_dwarves: list[Dwarf] = []
         list_with_mines: list[Mine] = []
         list_with_voices: list[int] = []
+        list_with_attacks: list[tuple[int, int]] = []
 
         for line in file:
             parts = line.strip("\n").split(" ")
@@ -38,7 +39,14 @@ def parse_data(path: str) -> tuple[list[Dwarf], list[Mine], list[int]]:
                     for voice in voices:
                         list_with_voices.append(int(voice))
 
+                case ["atak", *attack_pairs]:
+                    # np. atak (0-3) (1-10) (5-13)
+                    for pair in attack_pairs:
+                        pair = pair.strip("()")
+                        a, b = pair.split('-')
+                        list_with_attacks.append((int(a), int(b)))
+
                 case _:
                     print(f"Couldn't parse line: {line.strip()}")
 
-        return (list_with_dwarves, list_with_mines, list_with_voices)
+        return (list_with_dwarves, list_with_mines, list_with_voices, list_with_attacks)

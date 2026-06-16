@@ -16,9 +16,7 @@ from src.application.parser import parse_data
 
 # for checking Convex_Hull
 
-
 '''
-
 mines_list = [
     Mine("złoto", 5, (0, 0)),
     Mine("srebro", 3, (1, 0)),
@@ -38,18 +36,10 @@ for m in hull_finder.hull:
     print(f"- {m.mine_type} w lokalizacji {m.position}")
 
 #  visualize_convex_hull(hull_finder)
-
 '''
+list_with_dwarves, list_with_mines, voices, attacks = parse_data("/home/favltr0n/MMJ5/tests/test4.txt")
 
-list_with_dwarves, list_with_mines, voices = parse_data("/home/favltr0n/MMJ5/tests/test4.txt")
-
-#  my_graph = build_graph(list_with_dwarves, list_with_mines)
-
-#  problem1 = MaxFlow(my_graph)
-
-#  zysk = problem1.edmonds_karp("S", "T")
-
-#  przypisani, nieprzypisani, wolne_miejsca = problem1.get_assignments("S", "T")
+print(attacks)
 
 dist = generate_dist_matrix(list_with_dwarves, list_with_mines)
 

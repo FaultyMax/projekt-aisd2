@@ -85,7 +85,8 @@ def uruchom_przydział_without_huffman(pole_wynikowe, dwarves, mines, *args):
     pole_wynikowe.push(f'[SUCKES] Zapisano wynik do pliku {name}.')
 
 
-def uruchom_patrol_with_huffman(pole_wynikowe):
+def uruchom_patrol_with_huffman(pole_wynikowe, _, mines, *args):
+    
     pole_wynikowe.push('[START] Uruchamiam Programowanie Dynamiczne...')
 
 
