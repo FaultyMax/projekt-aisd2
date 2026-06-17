@@ -113,16 +113,14 @@ def generate_basic_data(
 
     # Now we can start generating
 
-    print(mine_count)
-    print(mine_capacity)
-    print(type(mine_count))
-    print(type(mine_capacity))
-
     capacity_range = random_distribution(mine_count, mine_capacity)
 
     dwarf_list = [Dwarf(tuple(random.sample(minerals, random.randint(dwarf_pref_range[0], dwarf_pref_range[1]))), random_point(range_x[0], range_x[1], range_y[0], range_y[1])) for x in range(dwarf_count)]
     mine_list = [Mine(random.choice(minerals), capacity_range[x], random_point(range_x[0], range_x[1], range_y[0], range_y[1])) for x in range(mine_count)]
     voice_list = [random.randint(voices_range[0], voices_range[1]) for x in range(voice_count)]
+
+    # I really hope it works
+
     attack_list = []
     for _ in range(query_count):
         a = random.randint(0, voice_count-1)
