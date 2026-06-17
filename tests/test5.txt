@@ -1,0 +1,8 @@
+krasnal -10 3 złoto
+krasnal 4 4 miedź
+krasnal 4 6 miedź
+krasnal 7 2 złoto
+krasnal 9 2 złoto
+kopalnia miedź 2 4 5
+kopalnia złoto 2 8 2
+kopalnia srebro 5 -11 2

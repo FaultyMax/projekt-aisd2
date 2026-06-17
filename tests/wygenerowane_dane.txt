@@ -1,0 +1,27 @@
+krasnal -63.87 98.29 złoto miedź srebro
+krasnal 77.24 53.55 srebro złoto miedź
+krasnal -56.76 -4.72 srebro
+krasnal -59.54 39.53 miedź złoto srebro
+krasnal -88.1 67.73 złoto srebro
+krasnal 92.87 3.56 miedź srebro
+krasnal 34.63 4.2 złoto srebro
+krasnal -96.09 -25.09 srebro
+krasnal 91.12 71.23 srebro złoto miedź
+krasnal 94.57 -14.67 srebro
+krasnal -42.13 -27.15 srebro złoto miedź
+krasnal 64.04 -27.03 złoto srebro miedź
+krasnal 48.89 15.27 srebro złoto miedź
+krasnal 28.66 -35.93 miedź srebro złoto
+krasnal 89.28 65.39 srebro
+krasnal -65.3 -33.16 złoto miedź srebro
+krasnal -23.17 81.89 srebro
+krasnal 10.57 -46.77 srebro złoto miedź
+krasnal 17.13 -49.78 srebro
+krasnal -79.13 -19.96 srebro miedź
+kopalnia srebro 5 7.59 -59.57
+kopalnia srebro 6 -65.64 18.77
+kopalnia złoto 3 -71.1 67.47
+kopalnia miedź 11 20.93 3.86
+kopalnia srebro 5 -7.61 36.67
+glos 8 15 2 3 17 18 11 15 14 20 3 1 14 2 19 4 8 12 11 1 10 11 4 3 8 6 3 15 8 1
+atak (0-2) (14-30) (16-29) (17-23) (12-28)

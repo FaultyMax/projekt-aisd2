@@ -5,6 +5,7 @@ from nicegui import ui, app
 
 from src.domain.dwarf import Dwarf
 from src.domain.mine import Mine
+from generator_danych import generate_basic_data
 
 from src.algorithms.min_cost_flow import generate_dist_matrix
 from src.algorithms.optimal_assignment import OptimalAssignment
@@ -16,6 +17,7 @@ from src.algorithms.segment_tree import SegmentTree
 from src.algorithms.huffman import compress_file
 
 # This code is so awful my only hope is tht I will never be allowed to write UI code ever again
+# May Almighty God have mercy on all of us
 
 from src.application.parser import parse_data
 from src.application.visualize_hull import visualize_convex_hull
@@ -167,6 +169,7 @@ def uruchom_dekametrowców_with_huffman(pole_wynikowe, dwarves, mines, voices, a
 
     if not voices or not attacks:
         pole_wynikowe.push('[INFO] Dane nie były załadowane. Nie uruchamiam algorytmu.')
+        return
 
     pole_wynikowe.push('[START] Uruchamiam Algorytm drzewa przedziałowego ')
 
@@ -199,6 +202,7 @@ def uruchom_dekametrowców_without_huffman(pole_wynikowe, dwarves, mines, voices
 
     if not voices or not attacks:
         pole_wynikowe.push('[INFO] Dane nie były załadowane. Nie uruchamiam algorytmu.')
+        return
 
     pole_wynikowe.push('[START] Uruchamiam Algorytm drzewa przedziałowego ')
 
@@ -390,81 +394,185 @@ def get_test_files():
 def create_ui():
     dostepne_pliki = get_test_files()
     
+    def pokaz_strone_glowna():
+        widok_generatora.set_visibility(False)
+        widok_glowny.set_visibility(True)
+        # Zmieniamy style przycisków: Główna jest "pełna" (aktywna), Generator staje się obramowany (nieaktywny)
+        btn_strona_glowna.props(remove='outline')
+        btn_generator.props(add='outline')
+
+    def pokaz_generator():
+        widok_glowny.set_visibility(False)
+        widok_generatora.set_visibility(True)
+        # Zmieniamy style przycisków: Generator jest "pełny" (aktywny), Główna staje się obramowana (nieaktywna)
+        btn_strona_glowna.props(add='outline')
+        btn_generator.props(remove='outline')
+
     # --- NAGŁÓWEK ---
     with ui.header(elevated=True).classes('items-center bg-blue-700 text-white flex no-wrap p-4'):
         ui.label('Projekt "Krasnoludki"').classes('text-2xl font-bold ml-auto mr-auto')
 
-    # --- MENU BOCZNE (Z POPRAWKĄ STABILNOŚCI) ---
-    # Dodano .props('behavior=desktop') aby menu nie znikało na mniejszych rozdzielczościach
+    # --- MENU BOCZNE ---
     with ui.left_drawer(elevated=True, value=True, fixed=True).classes('bg-gray-100 p-4').props('behavior=desktop'):
-
         ui.label('Nawigacja').classes('text-xl font-bold mb-4')
-        ui.button('Strona główna', on_click=lambda: ui.notify('Jesteś na stronie głównej')).classes('w-full mb-2')
-        ui.button('Generator', on_click=lambda: ui.notify('Generator w budowie')).classes('w-full').props('outline')
+        # Przypisujemy przyciski do zmiennych, aby funkcje powyżej mogły modyfikować ich stan
+        btn_strona_glowna = ui.button('Strona główna', on_click=pokaz_strone_glowna).classes('w-full mb-2')
+        btn_generator = ui.button('Generator', on_click=pokaz_generator).classes('w-full').props('outline')
 
-    # --- GŁÓWNA ZAWARTOŚĆ ---
-    with ui.row().classes('w-full p-6 flex-wrap md:flex-nowrap gap-8'):
-        
-        # LEWA KOLUMNA
-        with ui.column().classes('w-full md:w-1/3 min-w-[280px]'):
-            ui.label('Panel główny').classes('text-3xl font-bold mb-4')
+    # ==========================================
+    # WIDOK 1: STRONA GŁÓWNA (Domyślnie widoczna)
+    # ==========================================
+    with ui.column().classes('w-full') as widok_glowny:
+        # --- GŁÓWNA ZAWARTOŚĆ ---
+        with ui.row().classes('w-full p-6 flex-wrap md:flex-nowrap gap-8'):
             
-            if dostepne_pliki:
-                ui.label('Wybierz plik z katalogu ./tests/:').classes('text-sm text-gray-600 mb-1')
-                komponent_wyboru = ui.select(options=dostepne_pliki, value=dostepne_pliki[0], label='Wybierz plik testowy').classes('w-full mb-2')
-            else:
-                ui.label('Brak plików w ./tests/! System użyje danych domyślnych.').classes('text-sm text-amber-700 bg-amber-100 p-2 rounded mb-2 font-medium')
-                komponent_wyboru = None
-
-            def wykonaj_wczytywanie():
-
-                global list_with_dwarves, list_with_mines, list_with_voices, list_with_attacks
-
-                if komponent_wyboru and komponent_wyboru.value:
-                    pelna_sciezka = os.path.join(TESTS_DIR, komponent_wyboru.value)
-                    try:
-                        list_with_dwarves, list_with_mines, list_with_voices, list_with_attacks = parse_data(pelna_sciezka)
-                        pole_wynikowe.push(f'[SUKCES] Wczytano plik: {komponent_wyboru.value}')
-                    except Exception as e:
-                        pole_wynikowe.push(f'[BŁĄD] Nie udało się otworzyć pliku: {e}')
+            # LEWA KOLUMNA
+            with ui.column().classes('w-full md:w-1/3 min-w-[280px]'):
+                ui.label('Panel główny').classes('text-3xl font-bold mb-4')
+                
+                if dostepne_pliki:
+                    ui.label('Wybierz plik z katalogu ./tests/:').classes('text-sm text-gray-600 mb-1')
+                    komponent_wyboru = ui.select(options=dostepne_pliki, value=dostepne_pliki[0], label='Wybierz plik testowy').classes('w-full mb-2')
                 else:
-                    pole_wynikowe.push('[INFO] Brak plików. Wygeneruj pliki testowe z generatora!')
+                    ui.label('Brak plików w ./tests/! System użyje danych domyślnych.').classes('text-sm text-amber-700 bg-amber-100 p-2 rounded mb-2 font-medium')
+                    komponent_wyboru = None
 
-            def wypisz_dane():
+                def wykonaj_wczytywanie():
 
-                pole_wynikowe.push(f'Krasnoludy: \n{list_with_dwarves}\n')
-                pole_wynikowe.push(f'Kopalnie: \n{list_with_mines}\n')
-                pole_wynikowe.push(f'Głosy: \n{list_with_voices}\n')
-                pole_wynikowe.push(f'Ataki: \n{list_with_attacks}\n')
+                    global list_with_dwarves, list_with_mines, list_with_voices, list_with_attacks
 
-            ui.button('Wczytaj dane', on_click=wykonaj_wczytywanie).classes('w-full bg-green-600 text-white mb-4')
-            ui.button('Wypisz dane', on_click=wypisz_dane).classes('w-full bg-green-600 text-white mb-4')
+                    if komponent_wyboru and komponent_wyboru.value:
+                        pelna_sciezka = os.path.join(TESTS_DIR, komponent_wyboru.value)
+                        try:
+                            list_with_dwarves, list_with_mines, list_with_voices, list_with_attacks = parse_data(pelna_sciezka)
+                            pole_wynikowe.push(f'[SUKCES] Wczytano plik: {komponent_wyboru.value}')
+                        except Exception as e:
+                            pole_wynikowe.push(f'[BŁĄD] Nie udało się otworzyć pliku: {e}')
+                    else:
+                        pole_wynikowe.push('[INFO] Brak plików. Wygeneruj pliki testowe z generatora!')
+
+                def wypisz_dane():
+
+                    pole_wynikowe.push(f'Krasnoludy: \n{list_with_dwarves}\n')
+                    pole_wynikowe.push(f'Kopalnie: \n{list_with_mines}\n')
+                    pole_wynikowe.push(f'Głosy: \n{list_with_voices}\n')
+                    pole_wynikowe.push(f'Ataki: \n{list_with_attacks}\n')
+
+                ui.button('Wczytaj dane', on_click=wykonaj_wczytywanie).classes('w-full bg-green-600 text-white mb-4')
+                ui.button('Wypisz dane', on_click=wypisz_dane).classes('w-full bg-green-600 text-white mb-4')
+                
+                ui.separator().classes('mb-4')
+                
+                # NOWOŚĆ: Pętla generująca przyciski o unikalnych nazwach
+                ui.label('Algorytmy:').classes('text-sm text-gray-500 mb-1')
+
+                tryb_switch = ui.switch('Elektroniczne Księgi').classes('mb-4 font-bold text-blue-700')
+                vis_switch = ui.switch('Wizualizacja').classes('mb-4 font-bold text-blue-700')
+
+                # Iterujemy po słowniku za pomocą .items()
+                for nazwa, (func_off, func_on) in ALGORYTMY.items():
+                    ui.button(
+                        nazwa, 
+                        # Jeśli tryb_switch.value jest True -> wywołaj func_on()
+                        # Jeśli jest False -> wywołaj func_off()
+                        on_click=lambda f_off=func_off, f_on=func_on: 
+                        f_on(pole_wynikowe, list_with_dwarves, list_with_mines, list_with_voices, list_with_attacks, vis_switch=vis_switch.value) 
+                        if tryb_switch.value 
+                        else f_off(pole_wynikowe, list_with_dwarves, list_with_mines, list_with_voices, list_with_attacks, vis_switch=vis_switch.value)
+                    ).classes('w-full mb-2').props('outline color=primary')
+
+            # PRAWA KOLUMNA
+            with ui.column().classes('w-full md:w-3/5 flex-grow'):
+                ui.label('Komunikaty systemu').classes('text-xl font-bold mb-4 text-gray-700')
+                pole_wynikowe = ui.log(max_lines=20).classes('w-full h-96 border bg-gray-50 text-black shadow-inner p-4 font-mono text-sm')
+                pole_wynikowe.push('System gotowy. Oczekiwanie na akcję użytkownika...')
+
+    # ==========================================
+    # WIDOK 2: GENERATOR (Domyślnie ukryty)
+    # ==========================================
+    with ui.column().classes('w-full p-6 items-center') as widok_generatora:
+        widok_generatora.set_visibility(False)  # Na starcie jest schowany
+        
+        with ui.card().classes('w-full max-w-4xl p-8'):
+            ui.label('Generator Danych Testowych').classes('text-3xl font-bold mb-6 text-blue-800')
             
-            ui.separator().classes('mb-4')
+            # Podział na 2 kolumny dla oszczędności miejsca (wymaga szerokiego ekranu, zwija się na małym)
+            with ui.grid(columns=2).classes('w-full gap-x-8 gap-y-4'):
+                
+                # --- Opcje Krasnali ---
+                ile_krasnali = ui.number('Ilość krasnali', value=20, min=1, format='%d').classes('w-full')
+                with ui.row().classes('w-full items-center gap-2'):
+                    k_przedzial_a = ui.number('Przedział krasnali (a)', value=1, min=1).classes('w-2/5')
+                    ui.label('-').classes('mt-4 font-bold')
+                    k_przedzial_b = ui.number('Przedział krasnali (b)', value=3, min=1).classes('w-2/5')
+                
+                # --- Opcje Kopalni ---
+                ile_kopalni = ui.number('Ilość kopalni', value=5, min=1, format='%d').classes('w-full')
+                pojemnosc_kopalni = ui.number('Pojemność wszystkich kopalni', value=30, min=1, format='%d').classes('w-full')
+                
+                mineraly = ui.input('Krotka z minerałami (po przecinku)', value='złoto, srebro, miedź').classes('w-full')
+                ui.space()  # Puste miejsce dla zachowania proporcji siatki
+                
+                # --- Współrzędne ---
+                with ui.row().classes('w-full items-center gap-2'):
+                    zakres_x_a = ui.number('Zakres X min', value=-100).classes('w-2/5')
+                    ui.label('do').classes('mt-4')
+                    zakres_x_b = ui.number('Zakres X max', value=100).classes('w-2/5')
+                
+                with ui.row().classes('w-full items-center gap-2'):
+                    zakres_y_a = ui.number('Zakres Y min', value=-100).classes('w-2/5')
+                    ui.label('do').classes('mt-4')
+                    zakres_y_b = ui.number('Zakres Y max', value=100).classes('w-2/5')
+
+                # --- Głosy i Zapytania ---
+                ile_glosow = ui.number('Ilość głosów', value=30, min=1, format='%d').classes('w-full')
+                with ui.row().classes('w-full items-center gap-2'):
+                    glosy_a = ui.number('Zakres głosów (a>0)', value=1, min=1).classes('w-2/5')
+                    ui.label('do').classes('mt-4')
+                    glosy_b = ui.number('Zakres głosów max (b)', value=20, min=1).classes('w-2/5')
+
+                ile_zapytan = ui.number('Ilość zapytań', value=5, min=1, format='%d').classes('w-full')
+                ui.space()
+                
+            ui.separator().classes('my-6')
             
-            # NOWOŚĆ: Pętla generująca przyciski o unikalnych nazwach
-            ui.label('Algorytmy:').classes('text-sm text-gray-500 mb-1')
+            # --- Zapis i Generowanie ---
+            with ui.row().classes('w-full items-center justify-between'):
+                with ui.row().classes('items-center gap-4'):
+                    zapisz_switch = ui.switch('Zapisz do pliku', value=False).classes('font-bold')
+                    # Pole nazwy pliku wyświetli się TYLKO gdy switch jest włączony (magia bind_visibility)
+                    nazwa_pliku = ui.input('Nazwa pliku', value='wygenerowane_dane.txt').bind_visibility_from(zapisz_switch, 'value')
 
-            tryb_switch = ui.switch('Elektroniczne Księgi').classes('mb-4 font-bold text-blue-700')
-            vis_switch = ui.switch('Wizualizacja').classes('mb-4 font-bold text-blue-700')
+                def wykonaj_generowanie():
 
-            # Iterujemy po słowniku za pomocą .items()
-            for nazwa, (func_off, func_on) in ALGORYTMY.items():
-                ui.button(
-                    nazwa, 
-                    # Jeśli tryb_switch.value jest True -> wywołaj func_on()
-                    # Jeśli jest False -> wywołaj func_off()
-                    on_click=lambda f_off=func_off, f_on=func_on: 
-                    f_on(pole_wynikowe, list_with_dwarves, list_with_mines, list_with_voices, list_with_attacks, vis_switch=vis_switch.value) 
-                    if tryb_switch.value 
-                    else f_off(pole_wynikowe, list_with_dwarves, list_with_mines, list_with_voices, list_with_attacks, vis_switch=vis_switch.value)
-                ).classes('w-full mb-2').props('outline color=primary')
+                    global list_with_dwarves, list_with_mines, list_with_voices, list_with_attacks
 
-        # PRAWA KOLUMNA
-        with ui.column().classes('w-full md:w-3/5 flex-grow'):
-            ui.label('Komunikaty systemu').classes('text-xl font-bold mb-4 text-gray-700')
-            pole_wynikowe = ui.log(max_lines=20).classes('w-full h-96 border bg-gray-50 text-black shadow-inner p-4 font-mono text-sm')
-            pole_wynikowe.push('System gotowy. Oczekiwanie na akcję użytkownika...')
+                    # Tutaj możesz pobrać wszystkie wartości poprzez .value i przekazać do swojego generatora
+                    
+                    dwarf_count = int(ile_krasnali.value)
+                    dwarf_pref_range = (int(k_przedzial_a.value), int(k_przedzial_b.value))
+                    mine_count = int(ile_kopalni.value)
+                    minerals = tuple(mineraly.value.split(", "))
+                    mine_capacity = int(pojemnosc_kopalni.value)
+                    
+                    voice_count = int(ile_glosow.value)
+
+                    list_with_dwarves, list_with_mines, list_with_voices, list_with_attacks = generate_basic_data(
+                                        dwarf_count, dwarf_pref_range, mine_count, minerals, mine_capacity,
+                                        (zakres_x_a.value, zakres_x_b.value), (zakres_y_a.value, zakres_y_b.value),
+                                        voice_count, (int(glosy_a.value), int(glosy_b.value)), int(ile_zapytan.value), 
+                                        zapisz_switch.value, nazwa_pliku.value
+                                        )
+                    
+                    komunikat = f"Wygenerowano pomyślnie! Krasnale: {ile_krasnali.value}, Kopalnie: {ile_kopalni.value}."
+                    
+                    if zapisz_switch.value:
+                        komunikat += f" Zapisano do: {nazwa_pliku.value}"
+                    
+                    # Powiadomienie na ekranie (zielony toast)
+                    ui.notify(komunikat, color='positive', position='top-right')
+
+                ui.button('GENERUJ DANE', on_click=wykonaj_generowanie).classes('bg-purple-600 text-white font-bold px-8 py-2')
 
     # --- STOPKA ---
     with ui.footer(elevated=True).classes('bg-blue-700 text-white p-3 text-center'):

@@ -7,7 +7,7 @@ def parse_data(path: str) -> tuple[list[Dwarf], list[Mine], list[int], list[tupl
     Przetwarza dane testowe z pliku w formacie generowanym przez generator.
     
     Returns:
-        tuple: (lista krasnali, lista kopalni, lista głosów)
+        tuple: (lista krasnali, lista kopalni, lista głosów, lista atakóœ)
     '''
 
     with open(path, "rt") as file:

@@ -7,18 +7,10 @@ from src.domain.mine import Mine
 # TODO: add safeguards, maybe a better distribution algo, technically there can be a collision of points
 
 MINERALS = [
-    "złoto",
-    "srebro",
-    "miedź",
-    "żelazo",
-    "rtęć",
-    "ołów",
-    "cynk",
-    "nikiel",
-    "cyna",
-    "tytan",
-    "magnez",
-    "kobalt",
+    "złoto", "srebro", "miedź",
+    "żelazo", "rtęć", "ołów",
+    "cynk", "nikiel", "cyna",
+    "tytan", "magnez", "kobalt",
     "mithril"
 ]
 
@@ -67,6 +59,7 @@ def generate_basic_data(
     range_y: tuple[float, float] | None = None,
     voice_count: int | None = None,
     voices_range: tuple[int, int] | None = None,
+    query_count: int | None = None,
     save_to_file: bool = False,
     filename: str | None = None,
 ):
@@ -115,13 +108,28 @@ def generate_basic_data(
         voice_max = parse_int_input("MAXIMUM VOICE VOLUME: ")
         voices_range = (voice_min, voice_max)
 
+    if query_count is None:
+        query_count = parse_int_input("NUMBER OF QUERIES: ")
+
     # Now we can start generating
+
+    print(mine_count)
+    print(mine_capacity)
+    print(type(mine_count))
+    print(type(mine_capacity))
 
     capacity_range = random_distribution(mine_count, mine_capacity)
 
     dwarf_list = [Dwarf(tuple(random.sample(minerals, random.randint(dwarf_pref_range[0], dwarf_pref_range[1]))), random_point(range_x[0], range_x[1], range_y[0], range_y[1])) for x in range(dwarf_count)]
     mine_list = [Mine(random.choice(minerals), capacity_range[x], random_point(range_x[0], range_x[1], range_y[0], range_y[1])) for x in range(mine_count)]
     voice_list = [random.randint(voices_range[0], voices_range[1]) for x in range(voice_count)]
+    attack_list = []
+    for _ in range(query_count):
+        a = random.randint(0, voice_count-1)
+        b = random.randint(0, voice_count-1)
+        if a > b:
+            a, b = b, a
+        attack_list.append((a, b))
 
     # save it if you want
 
@@ -148,7 +156,9 @@ def generate_basic_data(
 
             f.write(f"glos {" ".join([str(x) for x in voice_list])}\n")
 
-    return dwarf_list, mine_list, voice_list
+            f.write(f"atak {' '.join([f'({x[0]}-{x[1]})' for x in attack_list])}")
+
+    return dwarf_list, mine_list, voice_list, attack_list
 
 
 def generate_only_dwarves(dwarf_count=None, pool_size=None, min_pref=None, max_pref=None, filename=None, fixed_pool=None):
@@ -264,7 +274,7 @@ def main():
     #  generate_only_dwarves(100, 6, 1, 6, "krasnale", fixed_pool=["cynk", "magnez", "tytan", "mithril", "miedź", "żelazo"])
     #  generate_only_mines()
     generate_basic_data(
-        500, (2, 5), 40, tuple(MINERALS[:7]), 600, (-100, 100), (-100, 100), 70, (1, 50), True, "test2"
+        5000, (3, 6), 300, tuple(MINERALS[:11]), 5500, (-1500, 1500), (-1500, 1500), 600, (1, 250), 40, True, "test3"
     )
 
 

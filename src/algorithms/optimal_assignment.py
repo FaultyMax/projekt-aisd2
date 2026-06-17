@@ -192,7 +192,7 @@ class OptimalAssignment:
                 total_cost      -- sumaryczna odległość
                 F_star          -- maks. liczba optymalnych przydziałów (podproblem 1)
         '''
-        # Faza 1 -- max-flow + min-cost w jednym SSP (SPFA)
+        # Etap 1 -- max-flow + min-cost w jednym SSP (SPFA)
         self.__build_phase1_graph()
         F_star, cost_phase1 = self.__successive_shortest_paths("S", "T")
         assigned, unassigned = self.__read_assignments()
@@ -200,7 +200,7 @@ class OptimalAssignment:
 
         total_cost = cost_phase1
 
-        # Faza 2 -- D_free -> K_free, bez ograniczenia na typ
+        # Etap 2 -- D_free -> K_free, bez ograniczenia na typ
         if unassigned:
             self.__build_phase2_graph(unassigned, free_slots)
             _, cost_phase2 = self.__successive_shortest_paths("S", "T")
