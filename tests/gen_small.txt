@@ -1,0 +1,16 @@
+krasnal -0.41 -5.12 miedź złoto żelazo srebro
+krasnal -6.01 -8.85 złoto żelazo srebro
+krasnal 8.28 -6.18 złoto miedź żelazo
+krasnal -3.91 6.85 żelazo srebro złoto miedź
+krasnal 7.86 -0.98 srebro
+krasnal 7.63 5.24 srebro
+krasnal 1.39 6.57 srebro żelazo
+krasnal 7.74 9.42 srebro miedź złoto
+krasnal -0.06 8.88 żelazo miedź złoto srebro
+krasnal 7.35 4.63 miedź złoto żelazo srebro
+kopalnia żelazo 5 -6.65 6.56
+kopalnia srebro 2 -7.25 -6.66
+kopalnia srebro 2 -4.07 2.73
+kopalnia miedź 3 2.2 -1.0
+kopalnia srebro 3 5.79 6.33
+glos 9 8 2 20 12 15 13 4 15 5 16 2 2 16 5 16 14 6 16 1
